@@ -5,283 +5,264 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SPOT' Creative Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,500;1,6..96,700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a studio monograph, confident and quiet, English only
-   IDEA: the site reads like SPOT's own magazine issue: masthead, cover story, feature spreads, index, colophon
-   PICTURE: real client work set large in asymmetric spreads, captioned like a print magazine
-   COLOUR and TYPE: white paper, black ink, one coral accent (#EE4E45) from the brand light; Bodoni Moda (the logo's didone) + Inter Tight
-   LAYOUT: masthead, cover, feature spreads, work index with hover preview, recent frames slider, services, studio, contact */
-:root{color-scheme:dark;--paper:#000;--ink:#fff;--grey:#8f8f8f;--rule:#262626;--soft:#0e0e0e;--accent:#EE4E45}
+/* VOICE: a black-tie studio monograph, slow confident motion, English only
+   IDEA: a dark screening room where SPOT's work is projected one story at a time
+   PICTURE: full-screen crossfading hero slider of real client work behind the Bodoni headline
+   COLOUR and TYPE: black, white, one coral accent (#EE4E45); Bodoni Moda (the logo's didone) + Inter Tight
+   LAYOUT: logo loader, hero slider, marquee, pinned horizontal stories, index, frames slider, services, studio, contact */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--grey:#8f8f8f;--rule:#262626;--soft:#0e0e0e;--accent:#EE4E45;--ease:cubic-bezier(.77,0,.18,1)}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:dark}
-img.logo,.colo img{filter:invert(1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
 .wrap{max-width:1360px;margin:0 auto;padding-inline:max(4vw,16px)}
-.serif{font-family:"Bodoni Moda",Didot,"Times New Roman",serif}
 .cap{font-size:13px;line-height:1.45;color:var(--grey)}
-.rule{border-top:1px solid var(--ink)}
+.logo{filter:invert(1);width:auto}
+h2.t{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(38px,5vw,76px);line-height:.95;letter-spacing:-.03em;margin:0}
+h2.t i,h1 i{font-weight:400}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.split .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.split.in .w>span{transform:none}
+.reveal{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
+.reveal.in{clip-path:inset(0 0 0 0)}
+.reveal img{transform:scale(1.25);transition:transform 1.8s var(--ease)}
+.reveal.in img{transform:scale(1)}
+.fade{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s var(--ease)}
+.fade.in{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.split .w>span{transform:none}.reveal{clip-path:none}.reveal img{transform:none}.fade{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-.mast{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-.mast .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-block:14px}
-.mast nav{display:flex;gap:22px;flex-wrap:wrap}
-.mast nav a{text-decoration:none;font-size:14px;font-weight:500}
-.mast nav a:hover{color:var(--accent)}
-.mast .logo{height:30px;width:auto;justify-self:center}
-.mast .right{justify-self:end;display:flex;gap:18px;align-items:center;font-size:14px}
-.mast .cta{text-decoration:none;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:2px}
-.mast .cta:hover{color:var(--accent);border-color:var(--accent)}
-@media(max-width:820px){.mast .wrap{grid-template-columns:auto 1fr}.mast nav{display:none}.mast .logo{justify-self:start}.mast .right .loc{display:none}}
+#loader{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:transform 1.2s var(--ease) .2s}
+#loader.done{transform:translateY(-100%)}
+#loader .lg{width:min(56vw,520px);clip-path:inset(0 100% 0 0);animation:wipe 1.3s var(--ease) .2s forwards}
+#loader .bar{position:absolute;left:50%;bottom:12vh;width:160px;height:1px;background:#333;transform:translateX(-50%);overflow:hidden}
+#loader .bar i{display:block;height:100%;background:#fff;width:0;animation:load 1.6s var(--ease) forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes load{to{width:100%}}
+#cur{position:fixed;left:0;top:0;z-index:90;width:12px;height:12px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease);display:grid;place-items:center;font:600 11px "Inter Tight";color:#000}
+#cur.big{width:84px;height:84px}
+#cur span{opacity:0;transition:opacity .2s}#cur.big span{opacity:1}
+@media (hover:none){#cur{display:none}}
 </style>
-<header class="mast"><div class="wrap">
-  <nav aria-label="Sections"><a href="#work">Work</a><a href="#index">Index</a><a href="#services">Services</a><a href="#studio">Studio</a></nav>
+<div id="loader" aria-hidden="true"><img class="logo lg" src="img/logo-black.png" alt=""><div class="bar"><i></i></div></div>
+<div id="cur" aria-hidden="true"><span>View</span></div>
+
+<style>
+.mast{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.mast.s{background:rgba(0,0,0,.82);backdrop-filter:blur(10px);border-color:var(--rule)}
+.mast .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-block:16px}
+.mast nav{display:flex;gap:24px}
+.mast nav a,.mast .cta{text-decoration:none;font-size:14px;font-weight:500;position:relative}
+.mast nav a::after,.mast .cta::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.mast nav a:hover::after,.mast .cta:hover::after{transform:scaleX(1);transform-origin:left}
+.mast .logo{height:30px}
+.mast .right{justify-self:end;display:flex;gap:20px;align-items:center}
+@media(max-width:820px){.mast .wrap{grid-template-columns:auto 1fr}.mast nav{display:none}.mast .right .loc{display:none}}
+</style>
+<header class="mast" id="mast"><div class="wrap">
+  <nav aria-label="Sections"><a href="#stories">Work</a><a href="#index">Index</a><a href="#services">Services</a><a href="#studio">Studio</a></nav>
   <a href="#top" style="justify-self:center"><img class="logo" src="img/logo-black.png" alt="SPOT’ Creative Studio" width="781" height="232"></a>
   <div class="right"><span class="loc cap">Tanta · Cairo · Riyadh</span><a class="cta" href="#contact">Start a project</a></div>
 </div></header>
 
 <style>
-.cover{padding-block:clamp(28px,4vw,56px) clamp(48px,6vw,90px)}
-.issue{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--ink);font-size:13px;font-weight:600}
-.issue span:last-child{color:var(--grey);font-weight:500}
-.cov{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-top:clamp(24px,3vw,44px);align-items:end}
-.cov h1{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(56px,10.4vw,168px);line-height:.86;letter-spacing:-.035em;margin:0}
-.cov h1 i{font-weight:400}
-.cov h1 .ln{display:block;overflow:hidden}
-.cov h1 .ln>span{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.cov h1 .ln:nth-child(2)>span{animation-delay:.08s}.cov h1 .ln:nth-child(3)>span{animation-delay:.16s}
-@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
-.cov .deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:clamp(24px,3vw,40px);max-width:760px}
-.cov .deck p{margin:0;font-size:17px}
-.cov .deck p.cap{font-size:14px}
-.cov figure{margin:0}
-.cov figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.cov figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,72px);border-top:1px solid var(--ink)}
-.facts div{padding:16px 16px 0 0;border-right:1px solid var(--rule)}
-.facts div:last-child{border-right:0}
-.facts b{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.03em}
-@media(max-width:820px){.cov{grid-template-columns:minmax(0,1fr)}.cov .deck{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{border-right:0;padding-bottom:16px}}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.hs{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hs.on{opacity:1}
+.hs img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+.hs.on img{animation:kb 7s linear forwards}
+@keyframes kb{from{transform:scale(1.15)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 40%,rgba(0,0,0,.85) 100%)}
+.hcopy{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:clamp(28px,5vh,56px)}
+.hcopy h1{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(58px,11vw,190px);line-height:.85;letter-spacing:-.04em;margin:0 0 clamp(18px,3vh,32px)}
+.hrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:end;border-top:1px solid rgba(255,255,255,.3);padding-top:16px}
+.hrow p{margin:0;max-width:46ch}
+.hnow{font-size:13px;color:#cfcfcf}
+.hnow b{display:block;color:#fff;font-size:15px;font-weight:600}
+.hctl{display:flex;align-items:center;gap:14px}
+.hctl .n{font-family:"Bodoni Moda",serif;font-size:22px;font-variant-numeric:tabular-nums}
+.hctl .n span{color:var(--grey)}
+.hbar{width:120px;height:1px;background:rgba(255,255,255,.3);overflow:hidden}
+.hbar i{display:block;height:100%;width:0;background:#fff}
+.hbar i.run{animation:load 6s linear forwards}
+.hctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer;font-size:16px;transition:background .3s,color .3s}
+.hctl button:hover{background:#fff;color:#000}
+@media(max-width:820px){.hrow{grid-template-columns:minmax(0,1fr)}.hnow{display:none}}
 </style>
-<section class="cover" id="top"><div class="wrap">
-  <div class="issue"><span>SPOT’ Creative Studio — The Work</span><span>Egypt &amp; Saudi Arabia</span></div>
-  <div class="cov">
-    <div>
-      <h1><span class="ln"><span>We build</span></span><span class="ln"><span>brands from</span></span><span class="ln"><span><i>zero.</i></span></span></h1>
-      <div class="deck">
-        <p>Naming, identity, packaging, photography, film and websites for food, retail and lifestyle brands. One studio, from the first idea to the launch.</p>
-        <p class="cap">For more than ten years SPOT’ has worked with over a hundred clients from offices in Tanta, Cairo and Riyadh.</p>
-      </div>
+<section class="hero" id="top">
+  <div id="hslides"></div>
+  <div class="hcopy"><div class="wrap">
+    <h1 class="split" id="h1">We build brands from <i>zero.</i></h1>
+    <div class="hrow">
+      <p class="fade" id="hp">Naming, identity, packaging, photography, film and websites for food, retail and lifestyle brands. 10+ years, 100+ clients, Egypt and Saudi Arabia.</p>
+      <div class="hnow" aria-live="polite">Now showing<b id="hname">REVDO</b></div>
+      <div class="hctl"><span class="n" id="hn">01<span> / 06</span></span><div class="hbar"><i id="hbar"></i></div><button type="button" id="hprev" aria-label="Previous slide">←</button><button type="button" id="hnext" aria-label="Next slide">→</button></div>
     </div>
-    <figure><img src="hq/w12.webp" alt="Nash lifestyle campaign shot by SPOT" width="715" height="894"><figcaption class="cap"><span>Nash, lifestyle campaign</span><span>Shot by SPOT Production</span></figcaption></figure>
-  </div>
-  <div class="facts">
-    <div><b>10+</b><span class="cap">Years building brands</span></div>
-    <div><b>100+</b><span class="cap">Clients in Egypt and KSA</span></div>
-    <div><b>3</b><span class="cap">Offices: Tanta, Cairo, Riyadh</span></div>
-    <div><b>1</b><span class="cap">Team from idea to launch</span></div>
+  </div></div>
+</section>
+
+<style>
+.mq{border-block:1px solid var(--rule);overflow:hidden;padding:26px 0}
+.mq .t{display:flex;gap:56px;width:max-content;animation:mq 34s linear infinite}
+.mq span{font-family:"Bodoni Moda",serif;font-size:clamp(34px,5vw,72px);line-height:1;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.mq span:nth-child(even){font-style:italic;color:transparent;-webkit-text-stroke:1px #666}
+.mq span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div class="t" id="mq"></div></div>
+
+<style>
+.about{padding-block:clamp(80px,10vw,160px)}
+.about p.big{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(28px,3.6vw,56px);line-height:1.12;letter-spacing:-.02em;margin:0;max-width:22ch}
+.about p.big em{color:var(--accent);font-style:italic}
+.ag{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.facts div{padding:18px 0;border-bottom:1px solid var(--rule)}
+.facts b{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(44px,5vw,80px);line-height:1;letter-spacing:-.03em}
+@media(max-width:820px){.ag{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about"><div class="wrap ag">
+  <p class="big split">One studio that takes a brand from a <em>name</em> to a launch, and shoots every frame in between.</p>
+  <div class="facts fade">
+    <div><b data-count="10">0</b><span class="cap">+ years building brands</span></div>
+    <div><b data-count="100">0</b><span class="cap">+ clients</span></div>
+    <div><b data-count="3">0</b><span class="cap">offices: Tanta, Cairo, Riyadh</span></div>
+    <div><b data-count="2">0</b><span class="cap">markets: Egypt and KSA</span></div>
   </div>
 </div></section>
 
 <style>
-.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:clamp(28px,4vw,56px)}
-.sechead h2{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.025em;margin:0}
-.sechead h2 i{font-weight:400}
-.spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,28px);padding-bottom:clamp(64px,8vw,130px)}
-.spread figure{margin:0}
-.spread img{width:100%;object-fit:cover;background:var(--soft)}
-.spread .txt h3{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(44px,6vw,96px);line-height:.9;letter-spacing:-.035em;margin:0 0 14px}
-.spread .txt .kicker{font-size:13px;font-weight:600;margin:0 0 18px;display:flex;gap:10px;flex-wrap:wrap}
-.spread .txt .kicker span+span::before{content:"/";margin-right:10px;color:var(--grey)}
-.spread .txt .pull{font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(20px,1.9vw,26px);line-height:1.3;margin:0 0 14px}
-.spread .txt p{margin:0 0 12px;max-width:44ch}
-.spread .txt ul{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--grey)}
-.a1{grid-column:1/8}.a1 img{aspect-ratio:4/5}
-.a2{grid-column:8/13;align-self:end}
-.a3{grid-column:8/13;margin-top:-30%}.a3 img{aspect-ratio:3/4}
-.b1{grid-column:1/6;align-self:center}
-.b2{grid-column:6/10}.b2 img{aspect-ratio:4/5}
-.b3{grid-column:10/13;align-self:end}.b3 img{aspect-ratio:4/5}
-.c1{grid-column:2/7}.c1 img{aspect-ratio:4/5}
-.c2{grid-column:8/12;align-self:center}
-@media(max-width:820px){.spread>*{grid-column:1/-1!important;margin-top:0!important}.spread{row-gap:18px}}
+#stories{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.phead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(20px,3vh,36px)}
+.phead .count{font-family:"Bodoni Moda",serif;font-size:20px;font-variant-numeric:tabular-nums}
+.strip{display:flex;gap:clamp(18px,2.4vw,40px);padding-inline:max(4vw,16px);will-change:transform}
+.story{flex:0 0 auto;width:min(78vw,1040px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:end;text-decoration:none}
+.story .im{position:relative;overflow:hidden;height:min(64vh,640px)}
+.story .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.story:hover .im img{transform:scale(1.06)}
+.story .im2{height:min(40vh,400px);overflow:hidden;margin-bottom:16px}
+.story .im2 img{width:100%;height:100%;object-fit:cover}
+.story h3{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(40px,5vw,84px);line-height:.9;letter-spacing:-.035em;margin:0 0 12px}
+.story .k{font-size:13px;font-weight:600;margin:0 0 10px;color:var(--accent)}
+.story p{margin:0 0 10px;color:#cfcfcf;max-width:40ch}
+.story ul{list-style:none;padding:12px 0 0;margin:0;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--grey)}
+.prog{height:1px;background:var(--rule);margin:clamp(20px,3vh,36px) max(4vw,16px) 0}
+.prog i{display:block;height:100%;width:0;background:#fff}
+@media(max-width:820px){#stories{height:auto!important}.pin{position:relative;height:auto;padding-block:60px}.strip{flex-direction:column;transform:none!important}.story{width:100%;grid-template-columns:minmax(0,1fr)}.story .im{height:auto;aspect-ratio:4/5}.story .im2{display:none}.prog{display:none}}
 </style>
-<section id="work"><div class="wrap">
-  <div class="sechead"><h2>Feature <i>stories</i></h2><span class="cap">Six brands, built or rebuilt by SPOT</span></div>
-
-  <article class="spread">
-    <figure class="a1"><img src="hq/w0.webp" alt="REVDO brand film cover" loading="lazy"></figure>
-    <div class="a2 txt">
-      <p class="kicker"><span>REVDO</span><span>Car care e-commerce, Egypt</span></p>
-      <h3>From idea to brand.</h3>
-      <p class="pull">Named, designed and launched by SPOT.</p>
-      <p>The name, the identity, the Reset Kit packaging, product photography and the revdo.store online shop, released with a brand film.</p>
-      <ul><li>Naming</li><li>Identity</li><li>Packaging</li><li>Photography</li><li>Website</li></ul>
-    </div>
-  </article>
-  <article class="spread" style="margin-top:calc(-1 * clamp(30px,5vw,80px))">
-    <figure class="c1" style="grid-column:7/13"><img src="hq/w2.webp" alt="revdo.store website" loading="lazy"><figcaption class="cap" style="margin-top:10px">revdo.store, UX/UI and store build</figcaption></figure>
-    <figure class="b3" style="grid-column:2/6;align-self:start"><img src="hq/w1.webp" alt="REVDO identity" loading="lazy" style="aspect-ratio:3/4"><figcaption class="cap" style="margin-top:10px">REVDO identity</figcaption></figure>
-  </article>
-
-  <article class="spread">
-    <div class="b1 txt">
-      <p class="kicker"><span>Nash</span><span>Nashville hot chicken</span></p>
-      <h3>Chick &amp; chill.</h3>
-      <p class="pull">A loud brand, built from zero.</p>
-      <p>Identity and packaging, a menu shoot on white and a lifestyle campaign with real energy.</p>
-      <ul><li>Branding</li><li>Packaging</li><li>Production</li></ul>
-    </div>
-    <figure class="b2"><img src="hq/w13.webp" alt="Nash case study cover" loading="lazy" style="object-position:top"></figure>
-    <figure class="b3"><img src="hq/w14.webp" alt="Nash menu photography" loading="lazy"><figcaption class="cap" style="margin-top:10px">Menu photography</figcaption></figure>
-  </article>
-
-  <article class="spread">
-    <figure class="c1"><img src="hq/w16.webp" alt="Ads koshary food photography" loading="lazy"></figure>
-    <div class="c2 txt">
-      <p class="kicker"><span>Ads</span><span>Koshary since 1980</span></p>
-      <h3>A 1980 classic, a 2026 identity.</h3>
-      <p>New logo, bowls and bags, food photography and the reels that opened the Mansoura branch.</p>
-      <ul><li>Branding</li><li>Packaging</li><li>Food photography</li></ul>
-    </div>
-  </article>
-
-  <article class="spread">
-    <div class="b1 txt" style="grid-column:1/5">
-      <p class="kicker"><span>Kababji du Caire</span><span>For Saudi Arabia</span></p>
-      <h3>From Cairo to Saudi.</h3>
-      <p>An identity, packaging and launch campaign carrying Egyptian grills to tables in Saudi Arabia.</p>
-      <ul><li>Identity</li><li>Packaging</li><li>Campaign</li></ul>
-    </div>
-    <figure class="b2" style="grid-column:5/9"><img src="hq/w6.webp" alt="Kababji du Caire brand presentation" loading="lazy"></figure>
-    <figure class="b3" style="grid-column:9/13;align-self:start"><img src="hq/w8.webp" alt="Kababji du Caire delivery box" loading="lazy"><figcaption class="cap" style="margin-top:10px">Delivery box</figcaption></figure>
-  </article>
-
-  <article class="spread">
-    <figure class="a1" style="grid-column:1/7"><img src="hq/w3.webp" alt="Beyout brand" loading="lazy"></figure>
-    <div class="a2 txt" style="grid-column:7/13;align-self:center">
-      <p class="kicker"><span>Beyout</span><span>Furniture factory, Damietta</span></p>
-      <h3>From the factory, to your home.</h3>
-      <p>A new brand and a full Shopify store that takes a Damietta factory straight to customers in Cairo.</p>
-      <ul><li>Branding</li><li>Website</li><li>Shopify</li></ul>
-    </div>
-  </article>
-
-  <article class="spread">
-    <div class="c2 txt" style="grid-column:1/6;align-self:center">
-      <p class="kicker"><span>Kebap Pasha</span><span>Smash burgers, Tanta · Mahalla · Rehab</span></p>
-      <h3>Smashed. Stacked. Shot by SPOT.</h3>
-      <p>Menu photography and video production for a smash burger chain, plus campaigns, reels and an animated origin series.</p>
-      <ul><li>Menu photography</li><li>Production</li><li>Campaigns</li></ul>
-    </div>
-    <figure class="c1" style="grid-column:7/13"><img src="hq/w11.webp" alt="Kebap Pasha burger" loading="lazy" style="aspect-ratio:1/1;object-position:center 60%"></figure>
-  </article>
-</div></section>
+<section id="stories">
+  <div class="pin">
+    <div class="wrap phead"><h2 class="t split">Feature <i>stories</i></h2><span class="count" id="scount">01 / 06</span></div>
+    <div class="strip" id="strip"></div>
+    <div class="prog"><i id="sprog"></i></div>
+  </div>
+</section>
 
 <style>
-#index{padding-bottom:clamp(64px,8vw,120px)}
-.idx{width:100%;border-collapse:collapse}
-.idx th{text-align:left;font-size:12px;font-weight:600;color:var(--grey);padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
-.idx td{padding:18px 12px 18px 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
-.idx td:first-child{font-family:"Bodoni Moda",serif;font-size:clamp(24px,2.6vw,38px);line-height:1.05;letter-spacing:-.02em;width:42%}
-.idx tr{transition:color .2s}
-.idx tbody tr:hover{color:var(--accent)}
-.idx td.c{font-size:14px;color:var(--grey)}
-.peek{position:fixed;z-index:20;width:240px;aspect-ratio:4/5;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .2s,transform .2s;object-fit:cover;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
-.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-@media(max-width:600px){.idx thead{display:none}.idx td{display:block;padding:2px 0;border:0}.idx tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule)}.idx td:first-child{width:auto}.peek{display:none}}
+#index{padding-block:clamp(80px,10vw,150px)}
+.ihead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid #fff;padding-top:14px;margin-bottom:24px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,.5fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:baseline;position:relative;overflow:hidden}
+.row::before{content:"";position:absolute;inset:0;background:#fff;transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease);z-index:-1}
+.row:hover::before{transform:scaleY(1)}
+.row{isolation:isolate;transition:color .4s,padding .5s var(--ease)}
+.row:hover{color:#000;padding-inline:16px}
+.row b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(26px,3vw,46px);line-height:1;letter-spacing:-.02em}
+.row span{font-size:14px;color:var(--grey);transition:color .4s}
+.row:hover span{color:#333}
+.peek{position:fixed;z-index:40;width:260px;aspect-ratio:4/5;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .3s,transform .5s var(--ease);object-fit:cover}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.peek{display:none}}
 </style>
 <section id="index"><div class="wrap">
-  <div class="sechead"><h2>Index</h2><span class="cap">Selected clients and what we made for them</span></div>
-  <table class="idx"><thead><tr><th>Client</th><th>Work</th><th>Market</th></tr></thead><tbody id="idxb"></tbody></table>
+  <div class="ihead"><h2 class="t split">Index</h2><span class="cap">Selected clients</span></div>
+  <div id="rows"></div>
 </div><img class="peek" id="peek" alt=""></section>
 
 <style>
-#frames{background:var(--soft);padding-block:clamp(56px,7vw,110px)}
-.fhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.fhead h2{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.025em;margin:0}
-.fhead h2 i{font-weight:400}
+#frames{padding-block:clamp(64px,8vw,120px);background:var(--soft);border-block:1px solid var(--rule)}
+.fhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
 .nav2{display:flex;gap:8px}
-.nav2 button{width:48px;height:48px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:50%;font-size:18px;cursor:pointer}
-.nav2 button:hover{background:var(--ink);color:#000}
+.nav2 button{width:48px;height:48px;border:1px solid #fff;background:transparent;color:#fff;border-radius:50%;font-size:18px;cursor:pointer;transition:background .3s,color .3s}
+.nav2 button:hover{background:#fff;color:#000}
 .track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding-inline:max(4vw,16px)}
 .track::-webkit-scrollbar{display:none}
-.fr{flex:0 0 clamp(170px,17vw,240px);scroll-snap-align:start;margin:0}
-.fr img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.fr{flex:0 0 clamp(170px,17vw,240px);scroll-snap-align:start;margin:0;overflow:hidden}
+.fr .ph{overflow:hidden}
+.fr img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform 1s var(--ease)}
+.fr:hover img{transform:scale(1.08)}
 .fr figcaption{margin-top:8px}
 </style>
 <section id="frames">
-  <div class="wrap fhead"><div><p class="cap" style="margin:0 0 8px">Last work</p><h2>Recent <i>frames</i></h2></div><div class="nav2"><button type="button" id="fp" aria-label="Previous">←</button><button type="button" id="fn" aria-label="Next">→</button></div></div>
+  <div class="wrap fhead"><div><p class="cap" style="margin:0 0 8px">Last work</p><h2 class="t split">Recent <i>frames</i></h2></div><div class="nav2"><button type="button" id="fp" aria-label="Previous">←</button><button type="button" id="fn" aria-label="Next">→</button></div></div>
   <div class="track" id="track" tabindex="0" aria-label="Recent work"></div>
 </section>
 
 <style>
-#services{padding-block:clamp(64px,8vw,120px)}
-.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.svc h3{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(28px,3vw,44px);line-height:1;letter-spacing:-.02em;margin:0}
-.svc p{margin:0}
-.svc .cap{font-size:14px}
+#services{padding-block:clamp(80px,10vw,150px)}
+.svc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.svc h3{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(32px,4.4vw,68px);line-height:1;letter-spacing:-.025em;margin:0;transition:transform .6s var(--ease),color .3s}
+.svc:hover h3{transform:translateX(18px);color:var(--accent);font-style:italic}
+.svc p{margin:0;color:#cfcfcf}
 @media(max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="services"><div class="wrap">
-  <div class="sechead"><h2>What we <i>make</i></h2><span class="cap">Six disciplines under one roof</span></div>
+  <div class="ihead"><h2 class="t split">What we <i>make</i></h2><span class="cap">Six disciplines, one roof</span></div>
   <div id="svcs"></div>
 </div></section>
 
 <style>
-#studio{background:#0e0e0e;color:#fff;border-block:1px solid var(--rule);padding-block:clamp(64px,8vw,130px)}
-#studio .cap{color:#a6a6a6}
-.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+#studio{padding-block:clamp(80px,10vw,150px);background:var(--soft);border-block:1px solid var(--rule);overflow:hidden}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .st blockquote{margin:0;font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:clamp(34px,4.6vw,72px);line-height:1.02;letter-spacing:-.02em}
 .st blockquote b{font-style:normal;font-weight:500;color:var(--accent)}
-.st .body p{font-size:18px;margin:0 0 18px;max-width:52ch}
-.st .imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
-.st .imgs img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.st .imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st .imgs .reveal{overflow:hidden}
+.st .imgs img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.st .imgs .reveal:nth-child(2){transform:translateY(12%);transition-delay:.15s}
+.st .imgs .reveal:nth-child(3){transition-delay:.3s}
+.st p{color:#cfcfcf;max-width:50ch;margin:24px 0 0}
 @media(max-width:820px){.st{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="studio"><div class="wrap st">
-  <div><p class="cap" style="margin:0 0 18px">The studio</p><blockquote>We don’t decorate brands. We <b>build</b> them, from the name to the last frame.</blockquote></div>
-  <div class="body">
-    <p>SPOT’ is a creative studio with offices in Tanta, Cairo and Riyadh. For over ten years we have designed brands for restaurants, cafés, retail, clinics and factories, and produced their content with our own team.</p>
-    <p>Design and production sit in one room, so the photographs look like the brand from the first day, and the launch carries the same idea as the logo.</p>
-    <div class="imgs"><img src="hq/w19.webp" alt="SPOT shoot in Saudi Arabia" loading="lazy"><img src="hq/w21.webp" alt="Lifestyle campaign" loading="lazy"><img src="hq/w9.webp" alt="Lifestyle shoot" loading="lazy"></div>
-  </div>
+  <div><p class="cap" style="margin:0 0 18px">The studio</p><blockquote class="split">We don’t decorate brands. We <b>build</b> them.</blockquote><p class="fade">Design and production sit in one room in Tanta, Cairo and Riyadh, so the photographs look like the brand from day one and the launch carries the same idea as the logo.</p></div>
+  <div class="imgs"><div class="reveal"><img src="hq/w19.webp" alt="SPOT shoot in Saudi Arabia" loading="lazy"></div><div class="reveal"><img src="hq/w21.webp" alt="Lifestyle campaign" loading="lazy"></div><div class="reveal"><img src="hq/w9.webp" alt="Lifestyle shoot" loading="lazy"></div></div>
 </div></section>
 
 <style>
-#contact{padding-block:clamp(64px,8vw,130px) 40px}
-.big{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(64px,13vw,220px);line-height:.85;letter-spacing:-.045em;margin:0 0 clamp(28px,4vw,56px)}
-.big i{font-weight:400}
-.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+#contact{padding-block:clamp(90px,12vw,180px) 36px;position:relative;overflow:hidden}
+.big{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(64px,13vw,230px);line-height:.85;letter-spacing:-.045em;margin:0 0 clamp(28px,4vw,56px)}
+.big i{font-weight:400;color:var(--accent)}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #fff}
 .cg a,.cg div{display:block;padding:16px 16px 18px 0;text-decoration:none;border-right:1px solid var(--rule)}
 .cg>*:last-child{border-right:0}
-.cg b{display:block;font-size:19px;font-weight:600;margin-top:4px;white-space:nowrap}
+.cg b{display:block;font-size:19px;font-weight:600;margin-top:4px;white-space:nowrap;transition:color .3s}
 .cg a:hover b{color:var(--accent)}
-.colo{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(48px,6vw,90px);padding-top:16px;border-top:1px solid var(--rule)}
-.colo img{height:26px;width:auto}
+.colo{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(56px,7vw,100px);padding-top:16px;border-top:1px solid var(--rule)}
+.colo .logo{height:26px}
 @media(max-width:820px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}.cg>*{border-right:0!important;border-bottom:1px solid var(--rule)}}
-.wa{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:8px;background:#fff;color:#000;text-decoration:none;font-weight:600;font-size:14px;padding:12px 18px;border-radius:999px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:45;display:flex;align-items:center;gap:8px;background:#fff;color:#000;text-decoration:none;font-weight:600;font-size:14px;padding:12px 18px;border-radius:999px;transition:background .3s,color .3s,transform .4s var(--ease)}
 .wa i{width:8px;height:8px;border-radius:50%;background:#25D366}
-.wa:hover{background:var(--accent);color:#fff}
+.wa:hover{background:var(--accent);color:#fff;transform:translateY(-3px)}
 </style>
 <section id="contact"><div class="wrap">
   <p class="cap" style="margin:0 0 14px">Contact</p>
-  <h2 class="big">Your brand <i>next?</i></h2>
-  <div class="cg">
+  <h2 class="big split">Your brand <i>next?</i></h2>
+  <div class="cg fade">
     <a href="https://wa.me/201032481975"><span class="cap">Egypt · WhatsApp</span><b>+20 103 248 1975</b></a>
     <a href="https://wa.me/966556266520"><span class="cap">Saudi Arabia · WhatsApp</span><b>+966 55 626 6520</b></a>
     <a href="https://www.instagram.com/spotstudio.eg/"><span class="cap">Instagram</span><b>@spotstudio.eg</b></a>
     <div><span class="cap">Offices</span><b>Tanta · Cairo · Riyadh</b></div>
   </div>
-  <div class="colo cap"><img src="img/logo-black.png" alt="SPOT’ Creative Studio" width="781" height="232"><span>We build brands from zero.</span></div>
+  <div class="colo cap"><img class="logo" src="img/logo-black.png" alt="SPOT’ Creative Studio" width="781" height="232"><span>We build brands from zero.</span></div>
 </div></section>
 <a class="wa" href="https://wa.me/201032481975"><i></i>WhatsApp us</a>
 
@@ -290,24 +271,87 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const im=k=>`hq/w${k}.webp`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad=n=>String(n).padStart(2,'0');
 
-const IDX=[["REVDO","Naming, identity, packaging, photography, website","Egypt",0],["Nash","Branding, packaging, menu and lifestyle shoots","Egypt",12],["Ads","Branding, packaging, food photography","Egypt",16],["Kababji du Caire","Identity, packaging, launch campaign","Saudi Arabia",8],["Beyout","Branding, Shopify store","Egypt",5],["Kebap Pasha","Menu photography, campaigns, reels","Egypt",11],["Slash","Product photography","Egypt",51]];
-$('idxb').innerHTML=IDX.map(r=>`<tr data-k="${r[3]}"><td>${esc(r[0])}</td><td class="c">${esc(r[1])}</td><td class="c">${esc(r[2])}</td></tr>`).join('');
+/* split headings into words */
+document.querySelectorAll('.split').forEach(el=>{
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;w.appendChild(s);f.appendChild(w)});c.replaceWith(f)}else walk(c)})};
+  walk(el);el.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(i*.06)+'s');
+});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(b=>{const n=+b.dataset.count,t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};reduce?b.textContent=n:requestAnimationFrame(tick)})}}),{threshold:.18});
+document.querySelectorAll('.split:not(#h1),.reveal,.fade:not(#hp)').forEach(el=>io.observe(el));
+
+/* loader */
+const loader=$('loader');
+const start=()=>{loader.classList.add('done');setTimeout(()=>{$('h1').classList.add('in');$('hp').classList.add('in');go(0)},500)};
+reduce?(loader.style.display='none',$('h1').classList.add('in'),$('hp').classList.add('in'),setTimeout(()=>go(0),0)):setTimeout(start,1700);
+
+/* hero slider */
+const HS=[[0,"REVDO"],[12,"Nash"],[16,"Ads"],[8,"Kababji du Caire"],[3,"Beyout"],[21,"SPOT Production"]];
+$('hslides').innerHTML=HS.map(([k,n])=>`<div class="hs"><img src="${im(k)}" alt="${esc(n)}"></div>`).join('');
+const hs=[...document.querySelectorAll('.hs')];let hi=-1,ht;
+const go=i=>{hi=(i+hs.length)%hs.length;hs.forEach((s,j)=>{s.classList.toggle('on',j===hi);if(j===hi){const g=s.querySelector('img');g.style.animation='none';void g.offsetWidth;g.style.animation=''}});
+  $('hn').innerHTML=`${pad(hi+1)}<span> / ${pad(hs.length)}</span>`;$('hname').textContent=HS[hi][1];
+  const b=$('hbar');b.classList.remove('run');void b.offsetWidth;if(!reduce)b.classList.add('run');
+  clearTimeout(ht);if(!reduce)ht=setTimeout(()=>go(hi+1),6000)};
+$('hprev').onclick=()=>go(hi-1);$('hnext').onclick=()=>go(hi+1);
+
+/* marquee */
+const MQ=["Identity","Packaging","Photography","Film","Websites","Launches"];
+$('mq').innerHTML=[...MQ,...MQ].map(w=>`<span>${w}</span>`).join('');
+
+/* stories: pinned horizontal scroll */
+const ST=[
+ {n:"REVDO",k:"Car care e-commerce · Egypt",d:"Named, designed and launched by SPOT: identity, Reset Kit packaging, product photography and the revdo.store shop.",t:["Naming","Identity","Packaging","Photo","Website"],a:0,b:1},
+ {n:"Nash",k:"Nashville hot chicken",d:"A loud brand built from zero: identity, packaging, a menu shoot on white and a lifestyle campaign.",t:["Branding","Packaging","Production"],a:12,b:14},
+ {n:"Ads",k:"Koshary since 1980",d:"A 1980 classic with a 2026 identity: new logo, bowls and bags, food photography and opening reels.",t:["Branding","Packaging","Food photography"],a:16,b:39},
+ {n:"Kababji du Caire",k:"Egyptian grills for Saudi Arabia",d:"Identity, packaging and a launch campaign carrying Egyptian grills to tables in Saudi Arabia.",t:["Identity","Packaging","Campaign"],a:8,b:6},
+ {n:"Beyout",k:"Furniture factory · Damietta",d:"A new brand and a full Shopify store that takes a Damietta factory straight to customers in Cairo.",t:["Branding","Website","Shopify"],a:3,b:5},
+ {n:"Kebap Pasha",k:"Smash burgers · Tanta, Mahalla, Rehab",d:"Menu photography and video production, plus campaigns, reels and an animated origin series.",t:["Menu photography","Production","Campaigns"],a:11,b:10}
+];
+const strip=$('strip');
+strip.innerHTML=ST.map(s=>`<article class="story" data-cursor><div class="im"><img src="${im(s.a)}" alt="${esc(s.n)}" loading="lazy"></div><div><div class="im2"><img src="${im(s.b)}" alt="" loading="lazy"></div><p class="k">${esc(s.k)}</p><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><ul>${s.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('');
+const sec=$('stories');
+const sizeStories=()=>{if(innerWidth<=820){sec.style.height='';return}const dist=strip.scrollWidth-innerWidth+innerWidth*.08;sec.style.height=(innerHeight+Math.max(0,dist))+'px'};
+const onScroll=()=>{
+  $('mast').classList.toggle('s',scrollY>40);
+  if(innerWidth>820){const r=sec.getBoundingClientRect();const total=sec.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));const dist=strip.scrollWidth-innerWidth+innerWidth*.08;strip.style.transform=`translate3d(${-p*Math.max(0,dist)}px,0,0)`;$('sprog').style.width=(p*100)+'%';$('scount').textContent=`${pad(Math.min(ST.length,Math.floor(p*ST.length*.999)+1))} / ${pad(ST.length)}`}
+};
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;onScroll()})},{passive:true});
+const ro=new ResizeObserver(()=>{sizeStories();onScroll()});ro.observe(document.body);
+addEventListener('load',()=>{sizeStories();onScroll()});
+
+/* index */
+const IDX=[["REVDO","Naming, identity, packaging, photo, website","Egypt",0],["Nash","Branding, packaging, menu and lifestyle shoots","Egypt",12],["Ads","Branding, packaging, food photography","Egypt",16],["Kababji du Caire","Identity, packaging, campaign","KSA",8],["Beyout","Branding, Shopify store","Egypt",5],["Kebap Pasha","Menu photography, campaigns, reels","Egypt",11],["Slash","Product photography","Egypt",51]];
+$('rows').innerHTML=IDX.map(r=>`<div class="row" data-k="${r[3]}" data-cursor><b>${esc(r[0])}</b><span>${esc(r[1])}</span><span>${esc(r[2])}</span></div>`).join('');
 const peek=$('peek');
-$('idxb').addEventListener('pointermove',e=>{const tr=e.target.closest('tr');if(!tr)return;const s=im(tr.dataset.k);if(!peek.src.endsWith(s))peek.src=s;peek.style.left=e.clientX+'px';peek.style.top=e.clientY+'px';peek.classList.add('on')});
-$('idxb').addEventListener('pointerleave',()=>peek.classList.remove('on'));
+$('rows').addEventListener('pointermove',e=>{const row=e.target.closest('.row');if(!row)return;const s=im(row.dataset.k);if(!peek.src.endsWith(s))peek.src=s;peek.style.left=(e.clientX+150)+'px';peek.style.top=e.clientY+'px';peek.classList.add('on')});
+$('rows').addEventListener('pointerleave',()=>peek.classList.remove('on'));
 
+/* frames slider */
 const F=[[39,"Food photography"],[51,"Slash"],[56,"Food photography"],[47,"Breakfast shoot"],[60,"Food photography"],[66,"Product shoot"],[12,"Nash"],[21,"Lifestyle campaign"],[9,"Lifestyle shoot"],[19,"Shoot in KSA"],[14,"Nash menu"],[11,"Kebap Pasha"],[1,"REVDO"],[8,"Kababji du Caire"],[2,"revdo.store"],[5,"beyout.online"]];
 const track=$('track');
-track.innerHTML=F.map(([k,n])=>`<figure class="fr"><img src="${im(k)}" alt="${esc(n)}" loading="lazy" width="600" height="600"><figcaption class="cap">${esc(n)}</figcaption></figure>`).join('');
+track.innerHTML=F.map(([k,n])=>`<figure class="fr" data-cursor><div class="ph"><img src="${im(k)}" alt="${esc(n)}" loading="lazy" width="600" height="600"></div><figcaption class="cap">${esc(n)}</figcaption></figure>`).join('');
 const step=d=>{const w=track.firstElementChild.offsetWidth+14;const m=track.scrollWidth-track.clientWidth;if(d>0&&track.scrollLeft>=m-4)track.scrollTo({left:0});else track.scrollBy({left:d*w})};
 $('fp').onclick=()=>step(-1);$('fn').onclick=()=>step(1);
 track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 let hold=false;track.addEventListener('pointerenter',()=>hold=true);track.addEventListener('pointerleave',()=>hold=false);
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!hold&&!document.hidden)step(1)},3500);
+if(!reduce)setInterval(()=>{if(!hold&&!document.hidden)step(1)},3200);
 
-const S=[["Naming & identity","Names, logos, colour and type systems","Built to work on a sign, a box and a phone screen."],["Packaging","Bowls, boxes, bags, labels","Designed to be photographed and shared, not only carried."],["Photography","Menu, product and lifestyle","Shot on white or on location, styled in house."],["Film & reels","Brand films, series, reels","Scripted, shot and edited by SPOT Production."],["Websites & stores","UX/UI, Shopify, e-commerce","Online shops with copy written to sell."],["Launches & content","Openings, campaigns, monthly content","Including market entry into Saudi Arabia."]];
-$('svcs').innerHTML=S.map(s=>`<div class="svc"><h3>${esc(s[0])}</h3><p class="cap">${esc(s[1])}</p><p>${esc(s[2])}</p></div>`).join('');
+/* services */
+const S=[["Naming & identity","Names, logos, colour and type systems built for a sign, a box and a phone screen."],["Packaging","Bowls, boxes, bags and labels designed to be photographed and shared."],["Photography","Menu, product and lifestyle shoots, styled in house."],["Film & reels","Brand films, series and reels, scripted, shot and edited by SPOT Production."],["Websites & stores","UX/UI, Shopify and e-commerce with copy written to sell."],["Launches & content","Openings, campaigns and monthly content, including market entry into Saudi Arabia."]];
+$('svcs').innerHTML=S.map(s=>`<div class="svc fade"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+document.querySelectorAll('#svcs .fade').forEach((el,i)=>{el.style.transitionDelay=(i*.08)+'s';io.observe(el)});
+
+/* cursor */
+const cur=$('cur');let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.toggle('big',!!e.target.closest('[data-cursor]'))},{passive:true});
+const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop)};
+if(!reduce&&matchMedia('(hover:hover)').matches)loop();
 }
 </script>
 </body>
