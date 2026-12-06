@@ -262,6 +262,31 @@ html{scroll-padding-top:70px}
   </div>
   <div class="colo cap"><img class="logo" src="img/logo-black.png" alt="SPOT’ Creative Studio" width="781" height="232"><span>We build brands from zero.</span></div>
 </div></section>
+<style>
+dialog.lb{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#000;color:#fff;overflow:auto}
+dialog.lb::backdrop{background:transparent}
+dialog.lb[open]{animation:lbin .5s var(--ease)}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+.lbx{position:fixed;top:18px;right:18px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:#000;color:#fff;font-size:20px;cursor:pointer}
+.lbx:hover{background:#fff;color:#000}
+.lbi{min-height:100%;display:grid;place-items:center;padding:70px max(4vw,16px) 40px}
+.lbi figure{margin:0;max-width:min(92vw,900px)}
+.lbi figure img{max-height:78vh;width:auto;margin:0 auto}
+.lbi .row2{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px}
+.lbi .row2 button{width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+.lbi .row2 button:hover{background:#fff;color:#000}
+.case{max-width:1200px;margin:0 auto;padding:80px max(4vw,16px) 60px}
+.case h3{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(48px,8vw,120px);line-height:.88;letter-spacing:-.035em;margin:0 0 14px}
+.case .k{color:var(--accent);font-weight:600;font-size:13px;margin:0 0 12px}
+.case p{color:#cfcfcf;max-width:56ch;font-size:18px}
+.case ul{list-style:none;padding:12px 0 0;margin:18px 0 34px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--grey)}
+.case .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;align-items:start}
+.case .g img{width:100%;height:auto}
+.case .cta{display:inline-block;margin-top:34px;background:#fff;color:#000;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px}
+.case .cta:hover{background:var(--accent);color:#fff}
+.story,.fr{cursor:pointer}
+</style>
+<dialog class="lb" id="lb" aria-label="Viewer"><button class="lbx" type="button" id="lbx" aria-label="Close">×</button><div id="lbb"></div></dialog>
 <a class="wa" href="https://wa.me/201032481975"><i></i>WhatsApp us</a>
 
 <script>
@@ -342,6 +367,23 @@ const S=[["Naming & identity","Names, logos, colour and type systems built for a
 $('svcs').innerHTML=S.map(s=>`<div class="svc fade"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
 document.querySelectorAll('#svcs .fade').forEach((el,i)=>{el.style.transitionDelay=(i*.08)+'s';io.observe(el)});
 
+
+/* viewer: frames lightbox and story case pages */
+const lb=$('lb'),lbb=$('lbb');let fi=0;
+const openLb=()=>{try{lb.showModal()}catch(_){lb.setAttribute('open','')}lb.scrollTop=0};
+const closeLb=()=>{lb.close?lb.close():lb.removeAttribute('open')};
+$('lbx').onclick=closeLb;
+const showFrame=i=>{fi=(i+F.length)%F.length;const [k,n]=F[fi];lbb.innerHTML=`<div class="lbi"><figure><img src="${im(k)}" alt="${esc(n)}"><div class="row2"><button type="button" data-d="-1" aria-label="Previous">←</button><span class="cap">${esc(n)} · ${pad(fi+1)} / ${pad(F.length)}</span><button type="button" data-d="1" aria-label="Next">→</button></div></figure></div>`};
+track.addEventListener('click',e=>{const f=e.target.closest('.fr');if(!f)return;showFrame([...track.children].indexOf(f));openLb()});
+const EXTRA={REVDO:[0,1,2],Nash:[12,13,14],Ads:[16,39],"Kababji du Caire":[6,8],Beyout:[3,5],"Kebap Pasha":[11,10]};
+const showCase=i=>{const s=ST[i];const imgs=EXTRA[s.n]||[s.a,s.b];lbb.innerHTML=`<article class="case"><p class="k">${esc(s.k)}</p><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><ul>${s.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="g">${imgs.map(k=>`<img src="${im(k)}" alt="${esc(s.n)}">`).join('')}</div><a class="cta" href="https://wa.me/201032481975">Start a project like this</a></article>`};
+show.addEventListener('click',e=>{const st=e.target.closest('.story');if(!st)return;showCase(stories.indexOf(st));openLb()});
+lbb.addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)showFrame(fi+ +b.dataset.d)});
+lb.addEventListener('keydown',e=>{if(lbb.querySelector('.lbi')){if(e.key==='ArrowRight')showFrame(fi+1);if(e.key==='ArrowLeft')showFrame(fi-1)}});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lbi'))closeLb()});
+/* in-page links */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=id?document.getElementById(id):null;e.preventDefault();(t||document.body).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+$('hnow')&&0;
 /* cursor */
 const cur=$('cur');let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
 addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.toggle('big',!!e.target.closest('[data-cursor]'))},{passive:true});
