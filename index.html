@@ -379,9 +379,23 @@ dialog.lb[open]{animation:lbin .5s var(--ease)}
 .chero img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain}
 .cgal img{cursor:zoom-in}
 @media(max-width:700px){.chero{aspect-ratio:4/3}}
-.cgal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.cgal figure{margin:0;background:#0e0e0e;overflow:hidden}
-.cgal figure:nth-child(even){margin-top:clamp(40px,8vw,120px)}
+.cgal{columns:3 260px;column-gap:14px}
+.cgal figure{margin:0 0 14px;break-inside:avoid;background:#0e0e0e;overflow:hidden}
+.creel{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin:clamp(40px,6vw,90px) 0;padding:clamp(20px,3vw,36px);background:#0e0e0e;border:1px solid var(--rule)}
+.creel a.rv{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;background:#000}
+.creel a.rv img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.creel a.rv:hover img{transform:scale(1.05)}
+.creel .pl{position:absolute;inset:0;display:grid;place-items:center}
+.creel .pl span{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
+.creel a.rv:hover .pl span{transform:scale(1.1);background:var(--accent)}
+.creel .pl svg{width:26px;height:26px;margin-left:4px}
+.creel h4{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(34px,4vw,60px);line-height:.95;letter-spacing:-.03em;margin:0 0 14px}
+.creel p{color:#cfcfcf;max-width:42ch}
+.creel .ig{display:inline-flex;align-items:center;gap:10px;margin-top:10px;color:#fff;text-decoration:none;font-weight:600;border-bottom:1px solid #fff;padding-bottom:3px}
+.creel .ig:hover{color:var(--accent);border-color:var(--accent)}
+.gh{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #fff;padding-top:14px;margin:clamp(40px,6vw,80px) 0 22px}
+.gh b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.025em}
+@media(max-width:760px){.creel{grid-template-columns:minmax(0,1fr)}.creel a.rv{max-width:300px}}
 .cgal img{width:100%;height:auto}
 .cgal figcaption,.chero+.cap{margin-top:8px}
 .cv{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1.1s var(--ease)}
@@ -499,7 +513,7 @@ const showCase=i=>{ci=(i+C.length)%C.length;const c=C[ci],nx=C[(ci+1)%C.length];
  <div class="chead"><p class="lead">${esc(c.lead)}</p><dl class="meta"><dt>Client</dt><dd>${esc(c.n)}</dd><dt>Sector</dt><dd>${esc(c.sector)}</dd><dt>Location</dt><dd>${esc(c.loc)}</dd><dt>Services</dt><dd>${c.svc.map(esc).join(', ')}</dd></dl></div>
  ${h?`<figure class="chero cv" style="margin-inline:0;--bg:url(${im(h[0])})" data-z="0"><img src="${im(h[0])}" alt="${esc(c.n+' — '+h[1])}"></figure><p class="cap">${esc(h[1])}</p>`:''}
  <div class="chead cv" style="margin-top:clamp(36px,5vw,64px)"><div><p class="cap" style="margin:0 0 10px">The brief</p><p class="lead" style="font-size:clamp(20px,1.8vw,26px)">${esc(c.brief)}</p>${c.idea?`<p class="cap" style="margin:32px 0 10px">The idea</p><p style="font-size:17px;color:#cfcfcf;margin:0;max-width:46ch">${esc(c.idea)}</p>`:''}</div><div><p class="cap" style="margin:0 0 10px">What we did</p><dl class="meta">${c.did.map((d,j)=>`<dt>${pad(j+1)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></div></div>
- ${rest.length?`<div class="cgal">${rest.map(([k,t],j)=>`<figure class="cv" data-z="${j+1}"><img src="${im(k)}" alt="${esc(c.n+' — '+t)}"><figcaption class="cap" style="padding:8px 0 0;background:#000">${esc(t)}</figcaption></figure>`).join('')}</div>`:''}
+ ${c.reel?`<section class="creel cv"><a class="rv" href="https://www.instagram.com/reel/${esc(c.reel.code)}/" target="_blank" rel="noopener" aria-label="Watch the ${esc(c.n)} reel on Instagram"><img src="${im(c.reel.cover)}" alt=""><span class="pl"><span><svg viewBox="0 0 24 24" fill="#000" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></span></a><div><p class="cap" style="margin:0 0 10px">The reel</p><h4>Watch the ${esc(c.n)} film</h4><p>Shot and edited by SPOT Production. Opens on Instagram.</p><a class="ig" href="https://www.instagram.com/reel/${esc(c.reel.code)}/" target="_blank" rel="noopener">Play on Instagram ↗</a></div></section>`:''}${rest.length?`<div class="gh"><b>The work</b><span class="cap">${rest.length+1} images · tap to enlarge</span></div><div class="cgal">${rest.map(([k,t],j)=>`<figure class="cv" data-z="${j+1}"><img src="${im(k)}" alt="${esc(c.n+' — '+t)}" loading="lazy"><figcaption class="cap" style="padding:8px 0 4px;background:#000">${esc(t)}</figcaption></figure>`).join('')}</div>`:''}${c.post?`<p style="margin-top:18px"><a class="cap" style="color:#fff" href="https://www.instagram.com/p/${esc(c.post)}/" target="_blank" rel="noopener">See the full post on Instagram ↗</a></p>`:''}
  ${c.hl.length?`<p class="cv" style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(30px,4vw,60px);line-height:1.05;margin:clamp(40px,6vw,90px) 0 0;color:#fff">“${esc(c.hl[0])}”</p>`:''}
  <a class="cta" href="https://wa.me/201032481975">Start a project like this</a>
  <button type="button" class="cnext" data-next><span><span class="cap">Next project</span><b>${esc(nx.n)}</b></span>${nx.imgs.length?`<img src="${im(nx.imgs[0][0])}" alt="">`:''}</button></article>`;
