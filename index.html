@@ -223,8 +223,8 @@ html{scroll-padding-top:70px}
 .st blockquote{margin:0;font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;font-size:clamp(34px,4.6vw,72px);line-height:1.02;letter-spacing:-.02em}
 .st blockquote b{font-style:normal;font-weight:500;color:var(--accent)}
 .st .imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.st .imgs .reveal{overflow:hidden}
-.st .imgs img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.st .imgs .reveal{overflow:hidden;aspect-ratio:3/4}
+.st .imgs img{width:100%;height:100%;object-fit:cover}
 .st .imgs .reveal:nth-child(2){transform:translateY(12%);transition-delay:.15s}
 .st .imgs .reveal:nth-child(3){transition-delay:.3s}
 .st p{color:#cfcfcf;max-width:50ch;margin:24px 0 0}
@@ -232,7 +232,7 @@ html{scroll-padding-top:70px}
 </style>
 <section id="studio"><div class="wrap st">
   <div><p class="cap" style="margin:0 0 18px">The studio</p><blockquote class="split">We don’t decorate brands. We <b>build</b> them.</blockquote><p class="fade">Design and production sit in one room in Tanta, Cairo and Riyadh, so the photographs look like the brand from day one and the launch carries the same idea as the logo.</p></div>
-  <div class="imgs"><div class="reveal"><img src="hq/w19.webp" alt="SPOT shoot in Saudi Arabia" loading="lazy"></div><div class="reveal"><img src="hq/w21.webp" alt="Lifestyle campaign" loading="lazy"></div><div class="reveal"><img src="hq/w9.webp" alt="Lifestyle shoot" loading="lazy"></div></div>
+  <div class="imgs"><div class="reveal"><img src="hq/w19.webp" alt="SPOT shoot in Saudi Arabia"></div><div class="reveal"><img src="hq/w21.webp" alt="Lifestyle campaign"></div><div class="reveal"><img src="hq/w9.webp" alt="Lifestyle shoot"></div></div>
 </div></section>
 
 <style>
@@ -275,15 +275,34 @@ dialog.lb[open]{animation:lbin .5s var(--ease)}
 .lbi .row2{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px}
 .lbi .row2 button{width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:transparent;color:#fff;font-size:18px;cursor:pointer}
 .lbi .row2 button:hover{background:#fff;color:#000}
-.case{max-width:1200px;margin:0 auto;padding:80px max(4vw,16px) 60px}
-.case h3{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(48px,8vw,120px);line-height:.88;letter-spacing:-.035em;margin:0 0 14px}
-.case .k{color:var(--accent);font-weight:600;font-size:13px;margin:0 0 12px}
-.case p{color:#cfcfcf;max-width:56ch;font-size:18px}
-.case ul{list-style:none;padding:12px 0 0;margin:18px 0 34px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--grey)}
-.case .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;align-items:start}
-.case .g img{width:100%;height:auto}
+.case{max-width:1280px;margin:0 auto;padding:22px max(4vw,16px) 70px}
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 64px 22px 0;border-bottom:1px solid var(--rule);margin-bottom:clamp(30px,5vw,70px)}
+.cbar button{background:none;border:0;color:#fff;font:500 14px "Inter Tight";cursor:pointer;padding:8px 0}
+.cbar button:hover{color:var(--accent)}
+.case .k{color:var(--accent);font-weight:600;font-size:13px;margin:0 0 14px}
+.case h3{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(56px,10vw,160px);line-height:.85;letter-spacing:-.04em;margin:0 0 clamp(26px,4vw,48px)}
+.chead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-bottom:clamp(36px,5vw,72px)}
+.chead .lead{font-family:"Bodoni Moda",serif;font-size:clamp(22px,2.2vw,32px);line-height:1.25;margin:0}
+.meta{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0;border-top:1px solid var(--rule)}
+.meta dt,.meta dd{margin:0;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.meta dt{color:var(--grey);padding-right:24px}
+.chero{background:#0e0e0e;display:grid;place-items:center;margin-bottom:14px;overflow:hidden}
+.chero img{max-height:86vh;width:auto;max-width:100%}
+.cgal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.cgal figure{margin:0;background:#0e0e0e;overflow:hidden}
+.cgal figure:nth-child(even){margin-top:clamp(40px,8vw,120px)}
+.cgal img{width:100%;height:auto}
+.cgal figcaption,.chero+.cap{margin-top:8px}
+.cv{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1.1s var(--ease)}
+.cv.in{opacity:1;transform:none}
+.cnext{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-top:clamp(60px,8vw,120px);padding-top:22px;border-top:1px solid #fff;cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;color:#fff;text-align:left;width:100%;font:inherit}
+.cnext .cap{display:block;margin-bottom:6px}
+.cnext b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(40px,6vw,96px);line-height:.9;letter-spacing:-.03em;transition:color .3s}
+.cnext:hover b{color:var(--accent)}
+.cnext img{width:clamp(120px,14vw,200px);aspect-ratio:4/5;object-fit:cover}
 .case .cta{display:inline-block;margin-top:34px;background:#fff;color:#000;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px}
 .case .cta:hover{background:var(--accent);color:#fff}
+@media(max-width:760px){.chead,.cgal{grid-template-columns:minmax(0,1fr)}.cgal figure:nth-child(even){margin-top:0}}
 .story,.fr{cursor:pointer}
 </style>
 <dialog class="lb" id="lb" aria-label="Viewer"><button class="lbx" type="button" id="lbx" aria-label="Close">×</button><div id="lbb"></div></dialog>
@@ -306,7 +325,9 @@ document.querySelectorAll('.split').forEach(el=>{
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
   e.target.querySelectorAll('[data-count]').forEach(b=>{const n=+b.dataset.count,t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};reduce?b.textContent=n:requestAnimationFrame(tick)})}}),{threshold:.18});
-document.querySelectorAll('.split:not(#h1),.reveal,.fade:not(#hp)').forEach(el=>io.observe(el));
+document.querySelectorAll('.split:not(#h1),.fade:not(#hp)').forEach(el=>io.observe(el));
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.reveal').forEach(r=>r.classList.add('in'));rio.unobserve(e.target)}}),{threshold:.15});
+new Set([...document.querySelectorAll('.reveal')].map(r=>r.parentElement)).forEach(p=>rio.observe(p));
 
 /* loader */
 const loader=$('loader');
@@ -356,7 +377,7 @@ let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{
 const F=[[39,"Food photography"],[51,"Slash"],[56,"Food photography"],[47,"Breakfast shoot"],[60,"Food photography"],[66,"Product shoot"],[12,"Nash"],[21,"Lifestyle campaign"],[9,"Lifestyle shoot"],[19,"Shoot in KSA"],[14,"Nash menu"],[11,"Kebap Pasha"],[1,"REVDO"],[8,"Kababji du Caire"],[2,"revdo.store"],[5,"beyout.online"]];
 const track=$('track');
 track.innerHTML=F.map(([k,n])=>`<figure class="fr" data-cursor><div class="ph"><img src="${im(k)}" alt="${esc(n)}" loading="lazy" width="600" height="600"></div><figcaption class="cap">${esc(n)}</figcaption></figure>`).join('');
-const step=d=>{const w=track.firstElementChild.offsetWidth+16;const m=track.scrollWidth-track.clientWidth;if(d>0&&track.scrollLeft>=m-4)track.scrollTo({left:0});else track.scrollBy({left:d*w})};
+let fIdx=0;const step=d=>{const kids=track.children;const per=Math.max(1,Math.round(track.clientWidth/(kids[0].offsetWidth+16)));const last=Math.max(0,kids.length-per);fIdx=fIdx+d>last?0:Math.max(0,fIdx+d);track.scrollTo({left:kids[fIdx].offsetLeft-kids[0].offsetLeft})};
 $('fp').onclick=()=>step(-1);$('fn').onclick=()=>step(1);
 track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 let hold=false;track.addEventListener('pointerenter',()=>hold=true);track.addEventListener('pointerleave',()=>hold=false);
@@ -375,8 +396,28 @@ const closeLb=()=>{lb.close?lb.close():lb.removeAttribute('open')};
 $('lbx').onclick=closeLb;
 const showFrame=i=>{fi=(i+F.length)%F.length;const [k,n]=F[fi];lbb.innerHTML=`<div class="lbi"><figure><img src="${im(k)}" alt="${esc(n)}"><div class="row2"><button type="button" data-d="-1" aria-label="Previous">←</button><span class="cap">${esc(n)} · ${pad(fi+1)} / ${pad(F.length)}</span><button type="button" data-d="1" aria-label="Next">→</button></div></figure></div>`};
 track.addEventListener('click',e=>{const f=e.target.closest('.fr');if(!f)return;showFrame([...track.children].indexOf(f));openLb()});
-const EXTRA={REVDO:[0,1,2],Nash:[12,13,14],Ads:[16,39],"Kababji du Caire":[6,8],Beyout:[3,5],"Kebap Pasha":[11,10]};
-const showCase=i=>{const s=ST[i];const imgs=EXTRA[s.n]||[s.a,s.b];lbb.innerHTML=`<article class="case"><p class="k">${esc(s.k)}</p><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><ul>${s.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="g">${imgs.map(k=>`<img src="${im(k)}" alt="${esc(s.n)}">`).join('')}</div><a class="cta" href="https://wa.me/201032481975">Start a project like this</a></article>`};
+const CASE={
+ "REVDO":{sector:"Car care e-commerce",market:"Egypt",imgs:[[0,"Brand film cover"],[1,"Brand identity"],[2,"revdo.store website"]]},
+ "Nash":{sector:"Fried chicken restaurant",market:"Egypt",imgs:[[12,"Lifestyle campaign"],[13,"Case study cover"],[14,"Menu photography on white"]]},
+ "Ads":{sector:"Koshary chain, since 1980",market:"Egypt",imgs:[[16,"Food photography"]]},
+ "Kababji du Caire":{sector:"Egyptian grills",market:"Saudi Arabia",imgs:[[6,"Brand presentation"],[8,"Delivery box packaging"]]},
+ "Beyout":{sector:"Furniture factory",market:"Egypt",imgs:[[3,"Brand identity"],[5,"beyout.online Shopify store"]]},
+ "Kebap Pasha":{sector:"Smash burger chain",market:"Egypt",imgs:[[11,"Menu photography"],[10,"Case study cover"]]}
+};
+let ci=0;
+const showCase=i=>{ci=(i+ST.length)%ST.length;const s=ST[ci],c=CASE[s.n],nx=ST[(ci+1)%ST.length];const [h,...rest]=c.imgs;
+ lbb.innerHTML=`<article class="case"><div class="cbar"><button type="button" data-close>← All projects</button><span class="cap">${pad(ci+1)} / ${pad(ST.length)}</span></div>
+ <p class="k">${esc(s.k)}</p><h3>${esc(s.n)}</h3>
+ <div class="chead"><p class="lead">${esc(s.d)}</p><dl class="meta"><dt>Client</dt><dd>${esc(s.n)}</dd><dt>Sector</dt><dd>${esc(c.sector)}</dd><dt>Market</dt><dd>${esc(c.market)}</dd><dt>Services</dt><dd>${s.t.map(esc).join(', ')}</dd></dl></div>
+ <figure class="chero cv" style="margin-inline:0"><img src="${im(h[0])}" alt="${esc(s.n+' — '+h[1])}"></figure><p class="cap">${esc(h[1])}</p>
+ ${rest.length?`<div class="cgal">${rest.map(([k,t])=>`<figure class="cv"><img src="${im(k)}" alt="${esc(s.n+' — '+t)}"><figcaption class="cap" style="padding:8px 0 0;background:#000">${esc(t)}</figcaption></figure>`).join('')}</div>`:''}
+ <a class="cta" href="https://wa.me/201032481975">Start a project like this</a>
+ <button type="button" class="cnext" data-next><span><span class="cap">Next project</span><b>${esc(nx.n)}</b></span><img src="${im(CASE[nx.n].imgs[0][0])}" alt=""></button></article>`;
+ lb.scrollTop=0;
+ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');cio.unobserve(e.target)}}),{root:lb,threshold:.1});
+ lbb.querySelectorAll('.cv').forEach(el=>reduce?el.classList.add('in'):cio.observe(el));
+};
+lbb.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeLb();if(e.target.closest('[data-next]'))showCase(ci+1)});
 show.addEventListener('click',e=>{const st=e.target.closest('.story');if(!st)return;showCase(stories.indexOf(st));openLb()});
 lbb.addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)showFrame(fi+ +b.dataset.d)});
 lb.addEventListener('keydown',e=>{if(lbb.querySelector('.lbi')){if(e.key==='ArrowRight')showFrame(fi+1);if(e.key==='ArrowLeft')showFrame(fi-1)}});
