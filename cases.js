@@ -29,5 +29,13 @@ window.CASES=[
   lead:"A 1980 koshary name with a 2026 identity.",
   brief:"Modernise a koshary brand with four decades of history without losing the people who grew up on it.",
   did:["Full rebrand: logo and identity","Bowls and dakka, chili, onion and bread bag packaging","Food photography","Mansoura branch opening reels, including a drawing reel and a \"from generation to generation\" voice-over film"],
-  hl:["Koshary since 1980, with a 2026 identity"],post:"DgAM42yERGN",imgs:[["adsb3","Packaging: the bowl"],["adsb1","Branding project"],["adsb2","The logo"],["adsb4","Sauce packaging"],["adsb6","Colours and pattern"],[16,"Food photography"],["ads2","Food photography"],["ads3","Food photography"],["ads4","Food photography"],["ads5","Food photography"],["ads6","Food photography"],["adsb5","Menu photography"]]}
+  hl:["Koshary since 1980, with a 2026 identity"],post:"DgAM42yERGN",imgs:[["adsb3","Packaging: the bowl"],["adsb1","Branding project"],["adsb2","The logo"],["adsb4","Sauce packaging"],["adsb6","Colours and pattern"],[16,"Food photography"],["ads2","Food photography"],["ads3","Food photography"],["ads4","Food photography"],["ads5","Food photography"],["ads6","Food photography"],["adsb5","Menu photography"]]},
+ {n:"Narino's",sector:"Premium coffee",loc:"Tanta",svc:["Content","Campaigns","UGC","Strategy"],
+  idea:"Make the café the place Tanta talks about: seasonal moments people want to be part of, from a hot chocolate carnival to a wishing tree, filmed in a warm, cinematic style.",
+  lead:"A premium coffee spot, turned into Tanta's favourite place to be seen.",
+  brief:"Grow a new premium coffee brand in Tanta and prepare it for expansion into luxury locations.",
+  did:["Monthly content and reels in a signature cinematic style","Hot Chocolate Carnival and winter campaign built around study season","Christmas content and the Narino's wishing tree","UGC with handpicked Tanta creators","\"Over a cup of Narino's\" street-interview series concept","Landlord company profile for the brand's expansion plan"],
+  hl:["Your premium coffee spot"],
+  reel:{code:"Df2T4gEQDiG",cover:"nr7"},
+  imgs:[["nr7","Campaign key visual"],["nr6","Work from Narino's"],["nr3","Hot Chocolate Carnival"],["nr1","Warm Nights"],["nr2","Weekend vibes"],["nr9","The wishing tree"],["nr5","Signature drinks"],["nr8","Creator content"],["nr4","Christmas menu"],["nr10","Morning shift"]]}
 ];
