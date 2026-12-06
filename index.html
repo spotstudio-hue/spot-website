@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPOT' Creative Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,700;1,6..96,800&family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium regional studio, cinematic and direct, English only
+   IDEA: the page opens on the SPOT' logo; scrolling dives through the O into the studio
+   PICTURE: white screen with the big black logo, the O opens onto a dark studio full of real work
+   COLOUR and TYPE: white intro, black studio lit by #F6A55B / #EE4E45 / #3B78DD; Inter Tight 900 + Bodoni italic accents
+   LAYOUT: logo dive, hero, ticker, about, case studies, last-work slider, services, production, mission, contact */
+:root{color-scheme:dark;--bg:#07070a;--bg2:#0f0f13;--card:#16161b;--line:#26262d;--ink:#f4f4f1;--mute:#9d9da3;--pe:#F6A55B;--co:#EE4E45;--bl:#3B78DD;--grad:linear-gradient(110deg,var(--pe),var(--co) 50%,var(--bl))}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,8vw,120px) max(5vw,16px)}
+h2{font-size:clamp(36px,5vw,60px);line-height:1;font-weight:900;letter-spacing:-.04em;margin:0 0 16px;text-wrap:balance}
+h2 em,h1 em{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:800;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.lede{color:var(--mute);max-width:58ch;margin:0 0 44px;font-size:17px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);margin-bottom:18px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--co);box-shadow:0 0 10px var(--co)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--ink);color:#07070a;border-color:var(--ink)}
+.btn.p:hover{background:var(--co);border-color:var(--co);color:#fff}
+.logo{height:38px;width:auto;filter:invert(1)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:22px 0 0;padding:0}
+.tags li{font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:999px;border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--pe);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:40;background:rgba(7,7,10,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .4s}
+nav.on{transform:none}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px)}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 auto;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(22,22,27,.6)}
+nav ul a{display:block;padding:8px 16px;border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:600;color:var(--mute)}
+nav ul a:hover{color:var(--ink);background:var(--card)}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:900px){nav ul{display:none}nav .wrap{justify-content:space-between}}
+</style>
+<nav id="nav"><div class="wrap">
+  <a href="#top"><img class="logo" src="img/logo-black.png" alt="SPOT’ Creative Studio" width="781" height="232"></a>
+  <ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#last">Last work</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a class="btn p" href="#contact">Start a project</a>
+</div></nav>
+
+<style>
+#intro{position:relative;height:380vh}
+#intro .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero{position:absolute;inset:0;display:grid;place-items:center;padding:110px max(5vw,16px) 80px;isolation:isolate;overflow:hidden}
+.cols{position:absolute;inset:-12% -6%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;z-index:-3;transform:rotate(-8deg) scale(1.15);opacity:.4}
+.col{display:flex;flex-direction:column;gap:14px;animation:up 60s linear infinite}
+.col:nth-child(even){animation-direction:reverse;animation-duration:72s}
+.col img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.veil{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at center,rgba(7,7,10,.5) 0%,rgba(7,7,10,.92) 62%,var(--bg) 100%)}
+.light{position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+.l1{width:46vw;height:46vw;left:-12vw;top:-10vw;background:var(--pe)}
+.l2{width:38vw;height:38vw;right:-8vw;top:20%;background:var(--co);opacity:.35;animation-delay:-5s}
+.l3{width:40vw;height:40vw;left:30%;bottom:-24vw;background:var(--bl);opacity:.42;animation-delay:-9s}
+@keyframes drift{to{transform:translate(4vw,3vw) scale(1.08)}}
+.hero .in{text-align:center;max-width:1000px}
+.hero h1{font-size:clamp(52px,9.4vw,138px);line-height:.9;letter-spacing:-.055em;font-weight:900;margin:0 0 24px;text-wrap:balance}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#cfcfd2;max-width:52ch;margin:0 auto 34px}
+.hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+#iris{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:6;color:#f4f4f1;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .3s}
+.hint i{width:1px;height:36px;background:linear-gradient(#f4f4f1,transparent);animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){#intro{height:auto}#intro .stick{position:relative;height:100svh}#iris,.hint{display:none}}
+</style>
+<section id="intro">
+  <div class="stick">
+    <header class="hero" id="top">
+      <div class="cols" id="cols" aria-hidden="true"></div>
+      <div class="veil"></div>
+      <div class="light l1"></div><div class="light l2"></div><div class="light l3"></div>
+      <div class="in">
+        <span class="pill">10+ years · 100+ brands · Egypt &amp; Saudi Arabia</span>
+        <h1>We build brands from <em>zero.</em></h1>
+        <p>Naming, identity, packaging, content and production for food, retail and lifestyle brands. One team from the first idea to the launch.</p>
+        <div class="btns"><a class="btn p" href="#contact">Start your project</a><a class="btn" href="#work">View our work</a></div>
+      </div>
+    </header>
+    <svg id="iris" aria-label="SPOT’ Creative Studio" role="img">
+      <defs><mask id="hole" maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000"><rect x="-100000" y="-100000" width="200000" height="200000" fill="#fff"/><ellipse cx="354.7" cy="130.6" rx="54" ry="91" fill="#000"/></mask></defs>
+      <g id="zg"><rect x="-100000" y="-100000" width="200000" height="200000" fill="#000" mask="url(#hole)"/><image href="img/logo-black.png" x="0" y="0" width="781" height="232" style="filter:invert(1)"/></g>
+    </svg>
+    <div class="hint" id="hint"><span>Scroll</span><i></i></div>
+  </div>
+</section>
+
+<style>
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--bg2)}
+.ticker .t{display:flex;gap:42px;width:max-content;padding:22px 0;animation:tick 30s linear infinite}
+.ticker span{font:900 clamp(26px,3.4vw,44px)/1 "Inter Tight";letter-spacing:-.03em;display:flex;align-items:center;gap:42px;white-space:nowrap}
+.ticker span:nth-child(even){font-family:"Bodoni Moda";font-style:italic;font-weight:700;color:transparent;-webkit-text-stroke:1px #6b6b72}
+.ticker span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--grad)}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div class="t" id="tick"></div></div>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,5vw,72px);align-items:start}
+.about .big{font-size:clamp(24px,2.6vw,34px);line-height:1.22;letter-spacing:-.025em;font-weight:600;margin:0 0 28px}
+.about .big b{font-weight:900}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.facts div{padding:20px 12px 0 0}
+.facts strong{display:block;font-size:clamp(30px,3.4vw,46px);font-weight:900;letter-spacing:-.04em;line-height:1.05}
+.facts span{color:var(--mute);font-size:14px}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vals div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.vals h3{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;gap:8px}
+.vals h3::after{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--co);margin-top:8px}
+.vals p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.vals{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <span class="pill">Who we are</span>
+    <h2>A studio that takes a brand from a name to a <em>launch.</em></h2>
+    <p class="big">For more than <b>10 years</b>, SPOT’ has built brands for <b>100+ clients</b> from offices in Tanta, Cairo and Riyadh. We design them, shoot them with our own production team and put them online.</p>
+    <div class="facts">
+      <div><strong>10+</strong><span>Years building brands</span></div>
+      <div><strong>100+</strong><span>Clients in Egypt and KSA</span></div>
+      <div><strong>3</strong><span>Offices: Tanta, Cairo, Riyadh</span></div>
+    </div>
+  </div>
+  <div class="vals">
+    <div><h3>Built from zero</h3><p>Name, logo, packaging and voice, designed together as one system.</p></div>
+    <div><h3>Shot in house</h3><p>Our production team handles styling, photography and reels.</p></div>
+    <div><h3>Made to sell</h3><p>Every design has to work on a shelf, a menu and a phone screen.</p></div>
+    <div><h3>Egypt to Saudi</h3><p>We take Egyptian brands to KSA and help Saudi brands grow at home.</p></div>
+  </div>
+</div></section>
+
+<style>
+#work{background:var(--bg2);border-block:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.head .lede{margin:0}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{background:var(--ink);color:#07070a}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 12px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(270px,30vw,400px);scroll-snap-align:start;position:relative;border-radius:22px;overflow:hidden;cursor:pointer;border:1px solid var(--line);background:var(--card);text-align:left;padding:0;color:var(--ink);font:inherit}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;transition:transform .6s}
+.card:hover img{transform:scale(1.04)}
+.card .cap{position:absolute;inset:auto 0 0;padding:80px 22px 22px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.card h3{margin:0 0 4px;font-size:26px;letter-spacing:-.03em;font-weight:900}
+.card .k{font-size:14px;color:#cfcfd2;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.chips li{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.card .open{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#07070a;display:grid;place-items:center;font-size:20px;font-weight:700}
+</style>
+<section class="band" id="work" style="padding-inline:0">
+  <div class="wrap head" style="padding-inline:max(5vw,16px)">
+    <div><span class="pill">Case studies</span><h2>Brands we <em>built.</em></h2><p class="lede">Open a project to see the story behind it.</p></div>
+    <div class="arrows"><button type="button" id="prev" aria-label="Previous project">←</button><button type="button" id="next" aria-label="Next project">→</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Case studies"></div>
+</section>
+
+<style>
+.slider{position:relative}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 clamp(180px,19vw,260px);scroll-snap-align:start;margin:0;position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.slide img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.slide figcaption{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slide b{font-size:13px;padding:6px 11px;border-radius:10px;background:rgba(7,7,10,.72);backdrop-filter:blur(6px)}
+.slide small{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--co);color:#fff}
+.bar{height:3px;background:var(--line);border-radius:3px;margin-top:22px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .4s}
+</style>
+<section class="band" id="last"><div class="wrap">
+  <div class="head">
+    <div><span class="pill">Portfolio</span><h2>Our last <em>work.</em></h2></div>
+    <div class="arrows"><button type="button" id="sp" aria-label="Previous slide">←</button><button type="button" id="sn" aria-label="Next slide">→</button></div>
+  </div>
+  <div class="slider"><div class="track" id="track" tabindex="0" aria-label="Latest work"></div><div class="bar"><i id="barI"></i></div></div>
+</div></section>
+
+<style>
+#services{background:var(--bg2);border-block:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.svc svg{width:46px;height:46px;margin-bottom:22px}
+.svc h3{margin:0 0 8px;font-size:22px;letter-spacing:-.025em}
+.svc p{margin:0;color:var(--mute);font-size:15.5px}
+.svc:hover{border-color:#3a3a44}
+</style>
+<section class="band" id="services"><div class="wrap">
+  <span class="pill">What we do</span>
+  <h2>Everything a brand needs, <em>in house.</em></h2>
+  <p class="lede">Six services, one team, one idea carried through all of them.</p>
+  <div class="sgrid" id="sgrid"></div>
+</div></section>
+
+<style>
+.prod .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,38px)}
+.panel p{color:#cfcfd2;margin:0 0 16px}
+.out{display:grid;gap:10px}
+.out div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.out b{display:block;font-size:16px}
+.out span{color:var(--mute);font-size:14.5px}
+.strip4{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.strip4 img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+@media(max-width:860px){.prod .wrap{grid-template-columns:minmax(0,1fr)}.strip4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band prod"><div class="wrap">
+  <div class="panel">
+    <span class="pill">Our advantage</span>
+    <h2>SPOT <em>Production.</em></h2>
+    <p>Our own media team plans, styles, shoots and edits. Menu photography on white, lifestyle sessions with models, brand films and reels, in Egypt and in Saudi Arabia.</p>
+    <p>Because design and production sit in one studio, the photos look like the brand from day one.</p>
+    <ul class="tags"><li>Styling</li><li>Set design</li><li>Menu photography</li><li>Lifestyle shoots</li><li>Reels</li><li>Brand films</li></ul>
+  </div>
+  <div class="panel out">
+    <div><b>One team, one process</b><span>No back and forth between a designer and a photographer.</span></div>
+    <div><b>Faster delivery</b><span>Shoot, edit and publish on one schedule.</span></div>
+    <div><b>Consistent look</b><span>Every frame follows the identity we designed.</span></div>
+    <div><b>Shoots in KSA</b><span>Production for Saudi brands on location.</span></div>
+  </div>
+  <div class="strip4"><img src="hq/w12.webp" alt="Nash lifestyle shoot" loading="lazy"><img src="hq/w19.webp" alt="Shoot in Saudi Arabia" loading="lazy"><img src="hq/w21.webp" alt="Lifestyle campaign" loading="lazy"><img src="hq/w9.webp" alt="Lifestyle shoot" loading="lazy"></div>
+</div></section>
+
+<style>
+.mv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
+.tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 15px "Inter Tight";cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--co);border-color:var(--co);color:#fff}
+.mv .panel h3{font-size:clamp(28px,3vw,38px);letter-spacing:-.035em;margin:0 0 12px;line-height:1.05}
+.quote{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.quote::before{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-140px;border-radius:50%;background:var(--co);filter:blur(80px);opacity:.35}
+.quote p{position:relative;font:italic 700 clamp(24px,2.6vw,34px)/1.25 "Bodoni Moda",serif;margin:0 0 18px}
+.quote span{position:relative;color:var(--mute)}
+@media(max-width:860px){.mv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap mv">
+  <div class="panel"><div class="tabs" role="tablist" id="tabs"></div><div id="tabp" role="tabpanel"></div></div>
+  <div class="quote"><p>“We don’t decorate brands. We build them, from the name to the last frame.”</p><span>SPOT’ Creative Studio</span></div>
+</div></section>
+
+<style>
+#contact{position:relative;overflow:hidden;border-top:1px solid var(--line);isolation:isolate}
+#contact .glow{position:absolute;width:60vw;height:60vw;left:-20vw;bottom:-40vw;border-radius:50%;background:var(--grad);filter:blur(110px);opacity:.35;z-index:-1}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+#contact h2{font-size:clamp(46px,7vw,92px);letter-spacing:-.055em;line-height:.92}
+.lines{border-top:1px solid var(--line);margin-top:30px}
+.lines a,.lines div{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:19px;font-weight:700}
+.lines span:first-child{color:var(--mute);font-weight:500;font-size:15px}
+.lines a:hover span:last-child{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+form{background:rgba(22,22,27,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:14px}
+form h3{margin:0 0 4px;font-size:24px;letter-spacing:-.025em}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#cfcfd2}
+input,select,textarea{font:16px "Inter Tight";padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px;width:100%}
+textarea{min-height:100px;resize:vertical}
+.err{margin:0;min-height:1.2em;color:var(--co);font-size:14px}
+@media(max-width:860px){#contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill">Contact</span>
+      <h2>Your brand <em>next?</em></h2>
+      <p class="lede" style="margin:0">Tell us what you’re building. We reply fastest on WhatsApp.</p>
+      <div class="lines">
+        <a href="https://wa.me/201032481975"><span>Egypt</span><span class="num">+20 103 248 1975</span></a>
+        <a href="https://wa.me/966556266520"><span>Saudi Arabia</span><span class="num">+966 55 626 6520</span></a>
+        <a href="https://www.instagram.com/spotstudio.eg/"><span>Instagram</span><span>@spotstudio.eg</span></a>
+        <div><span>Offices</span><span>Tanta · Cairo · Riyadh</span></div>
+      </div>
+    </div>
+    <form id="brief" novalidate>
+      <h3>Send us a brief</h3>
+      <label>Your name<input id="n" autocomplete="name"></label>
+      <label>Brand name<input id="b"></label>
+      <label>What do you need?<select id="s"><option>A new brand from zero</option><option>Rebranding</option><option>Packaging</option><option>Photography &amp; reels</option><option>Website or online store</option><option>Social media</option><option>Launching in Saudi Arabia</option></select></label>
+      <label>Market<select id="mk"><option value="201032481975">Egypt</option><option value="966556266520">Saudi Arabia</option></select></label>
+      <label>A few words about it<textarea id="m" placeholder="City, timing, what you have so far"></textarea></label>
+      <p class="err" id="err" role="status"></p>
+      <a class="btn p" id="send" href="https://wa.me/201032481975">Send on WhatsApp</a>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:34px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+footer .soc{display:flex;gap:16px}
+footer .soc a{text-decoration:none;color:var(--ink);font-weight:600}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;background:#25D366;color:#06210f;font-weight:800;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 14px 30px -10px rgba(37,211,102,.6);opacity:0;transform:translateY(20px);transition:.4s;pointer-events:none}
+.wa-float.on{opacity:1;transform:none;pointer-events:auto}
+.wa-float svg{width:22px;height:22px}
+dialog{width:min(1040px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:24px;background:var(--bg2);color:var(--ink);padding:0;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
+.dl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr)}
+.dl .tx{padding:34px}
+.dl .tx h3{font-size:clamp(32px,4vw,46px);letter-spacing:-.04em;margin:0 0 8px;line-height:1}
+.dl .tx .k{color:var(--mute);margin:0 0 16px}
+.dl .tx .line{font:italic 700 22px/1.3 "Bodoni Moda",serif;margin:0 0 14px}
+.dl .tx p{color:#cfcfd2}
+.dl .im{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+.dl .im img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:14px}
+.dl .im img:only-child{grid-column:1/-1}
+.x{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;z-index:2}
+@media(max-width:760px){.dl{grid-template-columns:minmax(0,1fr)}.wa-float span{display:none}.wa-float{padding:14px}}
+</style>
+<footer><div class="wrap">
+  <img class="logo" src="img/logo-black.png" alt="SPOT’ Creative Studio" width="781" height="232">
+  <span>We build brands from zero. Egypt &amp; Saudi Arabia.</span>
+  <div class="soc"><a href="https://www.instagram.com/spotstudio.eg/">Instagram</a><a href="https://wa.me/201032481975">WhatsApp</a></div>
+</div></footer>
+<a class="wa-float" id="wa" href="https://wa.me/201032481975" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg><span>Chat with us</span></a>
+<dialog id="dlg"><button class="x" type="button" id="close" aria-label="Close">×</button><div class="dl" id="dlb"></div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const im=k=>`hq/w${k}.webp`;
+
+/* intro: dive through the O */
+const intro=$('intro'),zg=$('zg'),iris=$('iris'),hint=$('hint'),nav=$('nav'),wa=$('wa');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LW=781,LH=232,OX=354.7,OY=130.6;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+let ticking=false;
+const frame=()=>{ticking=false;
+  const vw=iris.clientWidth,vh=iris.clientHeight;
+  const span=Math.max(1,intro.offsetHeight-innerHeight);
+  const pr=reduce?1:Math.min(1,Math.max(0,scrollY/span));const p=Math.min(1,pr/.55);
+  const s0=Math.min(vw*.74/LW,vh*.42/LH),s1=Math.max(vw*.78/54,vh*.78/91)*1.15;
+  const e=ease(p);
+  const s=s0*Math.pow(s1/s0,e);
+  const f=Math.min(1,p*3.2);
+  const fx=LW/2+(OX-LW/2)*f,fy=LH/2+(OY-LH/2)*f;
+  zg.setAttribute('transform',`translate(${vw/2} ${vh/2}) scale(${s}) translate(${-fx} ${-fy})`);
+  iris.style.opacity=p>.9?Math.max(0,1-(p-.9)/.08):1;
+  iris.style.visibility=p>=.985?'hidden':'visible';
+  hint.style.opacity=Math.max(0,1-p*8);
+  const done=pr>.6;nav.classList.toggle('on',done);wa.classList.toggle('on',done);
+};
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+
+const HERO=[16,13,6,0,3,12,1,21,8,11,2,14,5,10,39,47,56,60];
+$('cols').innerHTML=[0,1,2,3,4,5].map(c=>{const set=[0,1,2].map(j=>HERO[(c*3+j)%HERO.length]);return `<div class="col">${[...set,...set].map(k=>`<img src="${im(k)}" alt="">`).join('')}</div>`}).join('');
+
+const W=["Identity","Packaging","Content","Production","Websites","Photography","Reels","Saudi launches"];
+$('tick').innerHTML=[...W,...W].map(w=>`<span>${w}</span>`).join('');
+
+const CASES=[
+ {n:"REVDO",k:"Car care e-commerce · Egypt",line:"From idea to brand.",d:"Built end to end by SPOT: the name, the identity, the product photography and the revdo.store online shop, launched with a brand film.",t:["Naming","Identity","Packaging","Photo","Website"],i:[0,1,2]},
+ {n:"Beyout",k:"Furniture factory · Damietta",line:"From the factory, to your home.",d:"A new brand and a full Shopify store that takes a Damietta furniture factory straight to customers in Cairo.",t:["Branding","Website","Shopify"],i:[3,5]},
+ {n:"Kababji du Caire",k:"Egyptian grills for Saudi Arabia",line:"From Cairo to Saudi Arabia.",d:"An identity, packaging and launch campaign that carries Egyptian grills to tables in Saudi Arabia.",t:["Identity","Packaging","Campaign"],i:[6,8]},
+ {n:"Nash",k:"Nashville hot chicken",line:"Chick & chill. Built from zero.",d:"A loud brand from the ground up: identity, packaging, menu photography and a lifestyle campaign with real energy.",t:["Branding","Packaging","Production"],i:[13,12,14]},
+ {n:"Ads",k:"Koshary since 1980",line:"A 1980 classic with a 2026 identity.",d:"New logo, bowls and bags, food photography and the reels that opened the Mansoura branch.",t:["Branding","Packaging","Food photography"],i:[16]},
+ {n:"Kebap Pasha",k:"Smash burgers · Tanta, Mahalla, Rehab",line:"Smashed. Stacked. Shot by SPOT.",d:"Menu photography and video production for a smash burger chain, plus campaigns, reels and an animated origin series.",t:["Menu photography","Production","Campaigns"],i:[10,11]}
+];
+const rail=$('rail');
+rail.innerHTML=CASES.map((c,x)=>`<button class="card" type="button" data-c="${x}"><img src="${im(c.i[0])}" alt="" loading="lazy"><span class="open" aria-hidden="true">↗</span><div class="cap"><h3>${esc(c.n)}</h3><p class="k">${esc(c.k)}</p><ul class="chips">${c.t.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></button>`).join('');
+const step=(el,d)=>{const c=el.firstElementChild;el.scrollBy({left:d*(c.offsetWidth+16),behavior:'smooth'})};
+$('prev').onclick=()=>step(rail,-1);$('next').onclick=()=>step(rail,1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(rail,1);if(e.key==='ArrowLeft')step(rail,-1)});
+const dlg=$('dlg');
+rail.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const c=CASES[+b.dataset.c];
+ $('dlb').innerHTML=`<div class="tx"><h3>${esc(c.n)}</h3><p class="k">${esc(c.k)}</p><p class="line">${esc(c.line)}</p><p>${esc(c.d)}</p><ul class="tags">${c.t.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div class="im">${c.i.map(k=>`<img src="${im(k)}" alt="${esc(c.n)}">`).join('')}</div>`;
+ try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
+$('close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const L=[[12,"Nash","Lifestyle"],[39,"Food photography","Photography"],[21,"Lifestyle campaign","Production"],[51,"Slash","Photography"],[1,"REVDO","Branding"],[56,"Food photography","Photography"],[9,"Lifestyle shoot","Production"],[47,"Breakfast shoot","Photography"],[8,"Kababji du Caire","Packaging"],[60,"Food photography","Photography"],[19,"Shoot in KSA","Production"],[66,"Product shoot","Photography"],[2,"revdo.store","Website"],[14,"Nash","Menu"],[5,"beyout.online","Website"],[11,"Kebap Pasha","Menu"]];
+const track=$('track');
+track.innerHTML=L.map(([k,n,c])=>`<figure class="slide"><img src="${im(k)}" alt="${esc(n)}" loading="lazy" width="600" height="600"><figcaption><b>${esc(n)}</b><small>${esc(c)}</small></figcaption></figure>`).join('');
+const bar=$('barI');
+const upd=()=>{const m=track.scrollWidth-track.clientWidth;bar.style.width=(m>0?Math.max(8,track.scrollLeft/m*100):100)+'%'};
+track.addEventListener('scroll',upd,{passive:true});upd();
+const go=d=>{const m=track.scrollWidth-track.clientWidth;if(d>0&&track.scrollLeft>=m-4)track.scrollTo({left:0});else step(track,d)};
+$('sp').onclick=()=>go(-1);$('sn').onclick=()=>go(1);
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let hold=false;track.addEventListener('pointerenter',()=>hold=true);track.addEventListener('pointerleave',()=>hold=false);
+if(!reduce)setInterval(()=>{if(!hold&&!document.hidden)go(1)},3500);
+
+const ic=p=>`<svg viewBox="0 0 48 48" fill="none" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#F6A55B"/><stop offset=".5" stop-color="#EE4E45"/><stop offset="1" stop-color="#3B78DD"/></linearGradient></defs>${p}</svg>`;
+const S=[
+ ["Naming & identity","Brand names, logos, colour and type systems that work on a sign, a box and a phone.",'<circle cx="24" cy="24" r="16"/><path d="M18 30c2 2 10 2 12-2s-4-6-6-6-6-2-4-6 9-2 10 0"/>'],
+ ["Packaging","Bowls, boxes, bags and labels designed to be photographed and shared.",'<path d="M8 16l16-8 16 8v18l-16 8-16-8z"/><path d="M8 16l16 8 16-8M24 24v18"/>'],
+ ["Photography","Menu shots on white, product sessions and lifestyle shoots with models.",'<rect x="6" y="14" width="36" height="24" rx="4"/><circle cx="24" cy="26" r="7"/><path d="M17 14l3-5h8l3 5"/>'],
+ ["Reels & production","Scripted series, brand films and reels, shot and edited by our team.",'<rect x="12" y="6" width="24" height="36" rx="4"/><path d="M21 19l8 5-8 5z"/>'],
+ ["Websites & stores","UX/UI, Shopify and e-commerce builds with conversion copy.",'<rect x="6" y="10" width="36" height="24" rx="3"/><path d="M18 40h12M24 34v6M6 17h36"/>'],
+ ["Content & Saudi launch","Monthly content, openings and campaigns, and market entry into KSA.",'<path d="M8 30V18l26-10v32L8 30z"/><path d="M14 30l3 10h6l-2-8"/><path d="M40 20v8"/>']
+];
+$('sgrid').innerHTML=S.map(s=>`<div class="svc">${ic(s[2])}<h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+
+const T=[["About SPOT","A studio built around brands","For over 10 years SPOT’ has worked with more than 100 clients from offices in Tanta, Cairo and Riyadh. We build brands for restaurants, cafés, retail, clinics and factories, and produce their content in house."],["Mission","Make every brand worth noticing","Give each client a clear identity, content that sells and a launch that people talk about, without handing the work between five different vendors."],["Vision","The regional studio for brands built from zero","To be the first call for anyone starting or rebuilding a brand in Egypt and Saudi Arabia."]];
+$('tabs').innerHTML=T.map((t,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-t="${i}">${t[0]}</button>`).join('');
+const tab=i=>{$('tabp').innerHTML=`<h3>${esc(T[i][1])}</h3><p>${esc(T[i][2])}</p>`;$('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==i))};
+tab(0);$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.t)});
+
+const v=id=>$(id).value.trim(),send=$('send'),err=$('err');
+const updF=()=>{const msg=`Hi SPOT, I'm ${v('n')||'-'} from ${v('b')||'-'}. I need: ${v('s')}. ${v('m')}`;send.href=`https://wa.me/${$('mk').value}?text=${encodeURIComponent(msg)}`};
+$('brief').addEventListener('input',updF);$('brief').addEventListener('change',updF);updF();
+send.addEventListener('click',e=>{if(!v('n')||!v('b')){e.preventDefault();err.textContent='Add your name and brand name first.'}else err.textContent=''});
+$('brief').addEventListener('submit',e=>e.preventDefault());
+}
+</script>
+</body>
+</html>
