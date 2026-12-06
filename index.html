@@ -188,9 +188,11 @@ html{scroll-padding-top:70px}
 .nav2{display:flex;gap:8px}
 .nav2 button{width:48px;height:48px;border:1px solid #fff;background:transparent;color:#fff;border-radius:50%;font-size:18px;cursor:pointer;transition:background .3s,color .3s}
 .nav2 button:hover{background:#fff;color:#000}
-.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding-inline:max(4vw,16px)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;max-width:1360px;margin:0 auto;padding-inline:max(4vw,16px);scroll-padding-inline:max(4vw,16px)}
 .track::-webkit-scrollbar{display:none}
-.fr{flex:0 0 clamp(170px,17vw,240px);scroll-snap-align:start;margin:0;overflow:hidden}
+.fr{flex:0 0 calc((100% - 3*16px)/4);scroll-snap-align:start;margin:0;overflow:hidden}
+@media(max-width:900px){.fr{flex-basis:calc((100% - 16px)/2.2)}}
+@media(max-width:520px){.fr{flex-basis:78%}}
 .fr .ph{overflow:hidden}
 .fr img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform 1s var(--ease)}
 .fr:hover img{transform:scale(1.08)}
@@ -329,7 +331,7 @@ let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{
 const F=[[39,"Food photography"],[51,"Slash"],[56,"Food photography"],[47,"Breakfast shoot"],[60,"Food photography"],[66,"Product shoot"],[12,"Nash"],[21,"Lifestyle campaign"],[9,"Lifestyle shoot"],[19,"Shoot in KSA"],[14,"Nash menu"],[11,"Kebap Pasha"],[1,"REVDO"],[8,"Kababji du Caire"],[2,"revdo.store"],[5,"beyout.online"]];
 const track=$('track');
 track.innerHTML=F.map(([k,n])=>`<figure class="fr" data-cursor><div class="ph"><img src="${im(k)}" alt="${esc(n)}" loading="lazy" width="600" height="600"></div><figcaption class="cap">${esc(n)}</figcaption></figure>`).join('');
-const step=d=>{const w=track.firstElementChild.offsetWidth+14;const m=track.scrollWidth-track.clientWidth;if(d>0&&track.scrollLeft>=m-4)track.scrollTo({left:0});else track.scrollBy({left:d*w})};
+const step=d=>{const w=track.firstElementChild.offsetWidth+16;const m=track.scrollWidth-track.clientWidth;if(d>0&&track.scrollLeft>=m-4)track.scrollTo({left:0});else track.scrollBy({left:d*w})};
 $('fp').onclick=()=>step(-1);$('fn').onclick=()=>step(1);
 track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 let hold=false;track.addEventListener('pointerenter',()=>hold=true);track.addEventListener('pointerleave',()=>hold=false);
