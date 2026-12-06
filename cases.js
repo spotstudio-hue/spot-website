@@ -24,10 +24,10 @@ window.CASES=[
   brief:"Build an Egyptian grills brand that feels at home in the Saudi market.",
   did:["Identity and brand presentation","Delivery box and packaging system","Launch campaign and brand-motion reel"],
   hl:["From Cairo to Saudi Arabia"],imgs:[[6,"Brand presentation"],[8,"Delivery box"]]},
- {n:"Beyout",sector:"Furniture factory",loc:"Damietta → Cairo",svc:["Naming","Branding","Website","Shopify"],
-  idea:"Sell the factory as the advantage. Factory prices, factory quality, delivered to your door, with a warm identity that feels like home.",
-  lead:"A Damietta furniture factory, rebranded to sell straight to Cairo homes.",
-  brief:"Turn a factory selling to traders into a direct-to-home furniture brand for Cairo.",
-  did:["Marketing plan with budgets and sales boosters","New brand name, identity and palette","beyout.online, a full Shopify store","Launch reel and website mockups"],
-  hl:["From the factory, to your home"],imgs:[[3,"Brand identity"],[5,"beyout.online"]]}
+ {n:"Ads",sector:"Koshary chain since 1980",loc:"Egypt",svc:["Branding","Packaging","Photography","Reels"],
+  idea:"Keep the soul of 1980 and redraw everything around it: a warmer mark, cleaner packaging and food shot like it deserves a magazine.",
+  lead:"A 1980 koshary name with a 2026 identity.",
+  brief:"Modernise a koshary brand with four decades of history without losing the people who grew up on it.",
+  did:["Full rebrand: logo and identity","Bowls and dakka, chili, onion and bread bag packaging","Food photography","Mansoura branch opening reels, including a drawing reel and a \"from generation to generation\" voice-over film"],
+  hl:["Koshary since 1980, with a 2026 identity"],imgs:[[16,"Food photography"]]}
 ];

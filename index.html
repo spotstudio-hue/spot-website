@@ -489,7 +489,7 @@ const openLb=()=>{try{lb.showModal()}catch(_){lb.setAttribute('open','')}lb.scro
 const closeLb=()=>{lb.close?lb.close():lb.removeAttribute('open')};
 $('lbx').onclick=closeLb;
 const showFrame=i=>{fi=(i+F.length)%F.length;const [k,n]=F[fi];lbb.innerHTML=`<div class="lbi"><figure><img src="${im(k)}" alt="${esc(n)}"><div class="row2"><button type="button" data-d="-1" aria-label="Previous">←</button><span class="cap">${esc(n)} · ${pad(fi+1)} / ${pad(F.length)}</span><button type="button" data-d="1" aria-label="Next">→</button></div></figure></div>`};
-track.addEventListener('click',e=>{const f=e.target.closest('.fr');if(!f)return;const i=[...track.children].indexOf(f);const nm=F[i][1].replace(/ menu$/,'').replace('revdo.store','REVDO').replace('beyout.online','Beyout');const ci2=C.findIndex(c=>c.n===nm);if(ci2>=0){showCase(ci2);openLb()}else{showFrame(i);openLb()}});
+track.addEventListener('click',e=>{const f=e.target.closest('.fr');if(!f)return;const i=[...track.children].indexOf(f);const nm=F[i][1].replace(/ menu$/,'').replace('revdo.store','REVDO').replace('beyout.online','Ads');const ci2=C.findIndex(c=>c.n===nm);if(ci2>=0){showCase(ci2);openLb()}else{showFrame(i);openLb()}});
 const C=window.CASES||[];
 const cidx=n=>Math.max(0,C.findIndex(c=>c.n===n||(n==="Kebap Pasha"&&c.n==="Kebap Pasha")));
 let ci=0;
