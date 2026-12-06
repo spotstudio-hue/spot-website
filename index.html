@@ -126,16 +126,17 @@ html{scroll-padding-top:70px}
 .ag{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
 .facts div{padding:18px 0;border-bottom:1px solid var(--rule)}
+.facts .fi{width:26px;height:26px;color:var(--accent);margin-bottom:10px;display:block}
 .facts b{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(44px,5vw,80px);line-height:1;letter-spacing:-.03em}
 @media(max-width:820px){.ag{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="about"><div class="wrap ag">
   <p class="big split">One studio that takes a brand from a <em>name</em> to a launch, and shoots every frame in between.</p>
   <div class="facts fade">
-    <div><b data-count="10">0</b><span class="cap">+ years building brands</span></div>
-    <div><b data-count="100">0</b><span class="cap">+ clients</span></div>
-    <div><b data-count="3">0</b><span class="cap">offices: Tanta, Cairo, Riyadh</span></div>
-    <div><b data-count="2">0</b><span class="cap">markets: Egypt and KSA</span></div>
+    <div><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v13H4z"/><path d="M4 11h16M8 4v4M16 4v4"/></svg><b data-count="10">0</b><span class="cap">+ years building brands</span></div>
+    <div><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M15.5 14.4c3 0 5.5 2.4 5.5 5.6"/></svg><b data-count="100">0</b><span class="cap">+ clients</span></div>
+    <div><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b data-count="3">0</b><span class="cap">offices: Tanta, Cairo, Riyadh</span></div>
+    <div><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.5 4 5.5 4 9s-1.3 6.5-4 9c-2.7-2.5-4-5.5-4-9s1.3-6.5 4-9z"/></svg><b data-count="2">0</b><span class="cap">markets: Egypt and KSA</span></div>
   </div>
 </div></section>
 
@@ -175,9 +176,11 @@ html{scroll-padding-top:70px}
 #stories{padding-block:clamp(70px,9vw,140px)}
 .phead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(24px,3vw,40px)}
 .show{position:relative;display:grid}
-.story{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:end;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.story{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:end;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
 .story.on{opacity:1;visibility:visible;transition:opacity .8s ease}
-.story .im{position:relative;overflow:hidden;aspect-ratio:5/6;max-height:76vh;clip-path:inset(0 100% 0 0);transition:clip-path 1.2s var(--ease)}
+.story .im{position:relative;overflow:hidden;aspect-ratio:16/10;max-height:72vh;clip-path:inset(0 100% 0 0);transition:clip-path 1.2s var(--ease);background:#0e0e0e}
+.story .im::before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(36px) brightness(.45);transform:scale(1.1)}
+.story .im img{position:relative;object-fit:contain!important}
 .story.on .im{clip-path:inset(0 0 0 0)}
 .story .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 2.2s var(--ease)}
 .story.on .im img{transform:scale(1)}
@@ -209,7 +212,8 @@ html{scroll-padding-top:70px}
 .sctl .arr{display:flex;gap:8px}
 .sctl .arr button{width:52px;height:52px;border-radius:50%;border:1px solid #fff;background:transparent;color:#fff;font-size:18px;cursor:pointer;transition:background .3s,color .3s}
 .sctl .arr button:hover{background:#fff;color:#000}
-@media(max-width:820px){.story{grid-template-columns:minmax(0,1fr)}.story .im{aspect-ratio:4/5}.story .im2{display:none}}
+.story .im2{display:none}
+@media(max-width:820px){.story{grid-template-columns:minmax(0,1fr)}.story .im{aspect-ratio:4/3}}
 </style>
 <section id="stories"><div class="wrap">
   <div class="phead"><h2 class="t split">Case <i>studies</i></h2><span class="cap">Five brands built, filmed and launched by SPOT</span></div>
@@ -267,7 +271,8 @@ html{scroll-padding-top:70px}
 #services{padding-block:clamp(80px,10vw,150px)}
 .ihead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid #fff;padding-top:14px;margin-bottom:24px}
 .svc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-.svc h3{font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(32px,4.4vw,68px);line-height:1;letter-spacing:-.025em;margin:0;transition:transform .6s var(--ease),color .3s}
+.svc h3 .si{width:clamp(30px,3vw,46px);height:clamp(30px,3vw,46px);color:var(--accent);flex:none}
+.svc h3{display:flex;align-items:center;gap:clamp(14px,1.6vw,24px);font-family:"Bodoni Moda",serif;font-weight:400;font-size:clamp(32px,4.4vw,68px);line-height:1;letter-spacing:-.025em;margin:0;transition:transform .6s var(--ease),color .3s}
 .svc:hover h3{transform:translateX(18px);color:var(--accent);font-style:italic}
 .svc p{margin:0;color:#cfcfcf}
 @media(max-width:760px){.svc{grid-template-columns:minmax(0,1fr)}}
@@ -324,6 +329,16 @@ html{scroll-padding-top:70px}
 .wa i{width:8px;height:8px;border-radius:50%;background:#25D366}
 .wa:hover{background:var(--accent);color:#fff;transform:translateY(-3px)}
 </style>
+<style>
+.cmq{border-block:1px solid var(--rule);overflow:hidden;padding:22px 0;display:grid;gap:14px}
+.cmq .t{display:flex;gap:44px;width:max-content;animation:mq 60s linear infinite}
+.cmq .t.r{animation-direction:reverse;animation-duration:70s}
+.cmq span{font-family:"Inter Tight";font-weight:600;font-size:clamp(18px,2vw,26px);white-space:nowrap;display:flex;align-items:center;gap:44px;color:#d9d9d9}
+.cmq .t.r span{font-family:"Bodoni Moda",serif;font-weight:400;font-style:italic;color:var(--grey)}
+.cmq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.cmq:hover .t{animation-play-state:paused}
+</style>
+<div class="cmq" aria-label="Clients"><div class="t" id="cm1"></div><div class="t r" id="cm2"></div></div>
 <section id="contact"><div class="wrap">
   <p class="cap" style="margin:0 0 14px">Contact</p>
   <h2 class="big split">Your brand <i>next?</i></h2>
@@ -359,8 +374,11 @@ dialog.lb[open]{animation:lbin .5s var(--ease)}
 .meta{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0;border-top:1px solid var(--rule)}
 .meta dt,.meta dd{margin:0;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .meta dt{color:var(--grey);padding-right:24px}
-.chero{background:#0e0e0e;display:grid;place-items:center;margin-bottom:14px;overflow:hidden}
-.chero img{max-height:86vh;width:auto;max-width:100%}
+.chero{position:relative;background:#0e0e0e;display:grid;place-items:center;margin-bottom:14px;overflow:hidden;aspect-ratio:21/9;cursor:zoom-in}
+.chero::before{content:"";position:absolute;inset:-60px;background:var(--bg) center/cover;filter:blur(40px) brightness(.45)}
+.chero img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain}
+.cgal img{cursor:zoom-in}
+@media(max-width:700px){.chero{aspect-ratio:4/3}}
 .cgal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .cgal figure{margin:0;background:#0e0e0e;overflow:hidden}
 .cgal figure:nth-child(even){margin-top:clamp(40px,8vw,120px)}
@@ -378,7 +396,16 @@ dialog.lb[open]{animation:lbin .5s var(--ease)}
 @media(max-width:760px){.chead,.cgal{grid-template-columns:minmax(0,1fr)}.cgal figure:nth-child(even){margin-top:0}}
 .story,.fr{cursor:pointer}
 </style>
-<dialog class="lb" id="lb" aria-label="Viewer"><button class="lbx" type="button" id="lbx" aria-label="Close">×</button><div id="lbb"></div></dialog>
+<style>
+#zoom{position:fixed;inset:0;z-index:2147483000;background:#000;display:none;place-items:center;padding:60px max(3vw,12px) 70px}
+#zoom.on{display:grid}
+#zoom img{max-width:100%;max-height:82vh;width:auto;height:auto}
+#zoom .zb{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:#000;color:#fff;font-size:20px;cursor:pointer}
+#zoom .zr{position:fixed;left:0;right:0;bottom:16px;display:flex;justify-content:center;align-items:center;gap:18px}
+#zoom .zr button{width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+#zoom .zr button:hover,#zoom .zb:hover{background:#fff;color:#000}
+</style>
+<dialog class="lb" id="lb" aria-label="Viewer"><button class="lbx" type="button" id="lbx" aria-label="Close">×</button><div id="lbb"></div><div id="zoom" role="dialog" aria-label="Image"><button class="zb" type="button" data-zc aria-label="Close">×</button><img alt=""><div class="zr"><button type="button" data-zd="-1" aria-label="Previous">←</button><span class="cap" id="zcap"></span><button type="button" data-zd="1" aria-label="Next">→</button></div></div></dialog>
 <a class="wa" href="https://wa.me/201032481975"><i></i>WhatsApp us</a>
 
 <script src="cases.js"></script>
@@ -425,7 +452,7 @@ $('mq').innerHTML=[...MQ,...MQ].map(w=>`<span>${w}</span>`).join('');
 /* stories: pinned horizontal scroll */
 const ST=(window.CASES||[]).map(c=>({n:c.n,k:c.sector+' · '+c.loc,d:c.lead,t:c.svc,a:c.imgs[0]?c.imgs[0][0]:null,b:c.imgs[1]?c.imgs[1][0]:(c.imgs[0]?c.imgs[0][0]:null),hl:c.hl[0]||''}));
 const show=$('show');
-show.innerHTML=ST.map((s,i)=>`<article class="story" data-cursor aria-roledescription="slide" aria-label="${i+1} of ${ST.length}">${s.a!==null?`<div class="im"><img src="${im(s.a)}" alt="${esc(s.n)}" loading="lazy"></div>`:`<div class="im ty"><span class="tyn">${pad(i+1)}</span><b>${esc(s.n)}</b><em>“${esc(s.hl)}”</em></div>`}<div class="side">${s.b!==null?`<div class="im2"><img src="${im(s.b)}" alt="" loading="lazy"></div>`:''}<div class="tx"><p class="k">${esc(s.k)}</p><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><ul>${s.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></article>`).join('');
+show.innerHTML=ST.map((s,i)=>`<article class="story" data-cursor aria-roledescription="slide" aria-label="${i+1} of ${ST.length}">${s.a!==null?`<div class="im" style="--bg:url(${im(s.a)})"><img src="${im(s.a)}" alt="${esc(s.n)}" loading="lazy"></div>`:`<div class="im ty"><span class="tyn">${pad(i+1)}</span><b>${esc(s.n)}</b><em>“${esc(s.hl)}”</em></div>`}<div class="side">${s.b!==null?`<div class="im2"><img src="${im(s.b)}" alt="" loading="lazy"></div>`:''}<div class="tx"><p class="k">${esc(s.k)}</p><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><ul>${s.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></article>`).join('');
 $('dots').innerHTML=ST.map((s,i)=>`<button type="button" aria-label="Show ${esc(s.n)}"><i></i></button>`).join('');
 const stories=[...show.children],dots=[...$('dots').children];let si=-1,stT,sHold=false,sSeen=false;
 const sgo=i=>{si=(i+stories.length)%stories.length;stories.forEach((el,j)=>el.classList.toggle('on',j===si));
@@ -441,7 +468,7 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!sSeen){sSe
 const pbg=$('pbg');const onScroll=()=>{$('mast').classList.toggle('s',scrollY>40);if(pbg&&!reduce){const r=pbg.parentElement.getBoundingClientRect();const o=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));pbg.style.transform=`translate3d(0,${o*-r.height*.1}px,0)`}};
 let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;onScroll()})},{passive:true});
 /* frames slider */
-const F=[[39,"Food photography"],[51,"Slash"],[56,"Food photography"],[47,"Breakfast shoot"],[60,"Food photography"],[66,"Product shoot"],[12,"Nash"],[21,"Lifestyle campaign"],[9,"Lifestyle shoot"],[19,"Shoot in KSA"],[14,"Nash menu"],[11,"Kebap Pasha"],[1,"REVDO"],[8,"Kababji du Caire"],[2,"revdo.store"],[5,"beyout.online"]];
+const F=[[39,"Food photography"],[51,"Slash"],[56,"Food photography"],[47,"Breakfast shoot"],[60,"Food photography"],[66,"Product shoot"],[12,"Nash"],[21,"Lifestyle campaign"],[19,"Shoot in KSA"],[14,"Nash menu"],[9,"Kebap Pasha"],[1,"REVDO"],[8,"Kababji du Caire"],[2,"revdo.store"],[5,"beyout.online"]];
 const track=$('track');
 track.innerHTML=F.map(([k,n])=>`<figure class="fr" data-cursor><div class="ph"><img src="${im(k)}" alt="${esc(n)}" loading="lazy" width="600" height="600"></div><figcaption class="cap">${esc(n)}</figcaption></figure>`).join('');
 let fIdx=0;const step=d=>{const kids=track.children;const per=Math.max(1,Math.round(track.clientWidth/(kids[0].offsetWidth+16)));const last=Math.max(0,kids.length-per);fIdx=fIdx+d>last?0:Math.max(0,fIdx+d);track.scrollTo({left:kids[fIdx].offsetLeft-kids[0].offsetLeft})};
@@ -452,7 +479,7 @@ if(!reduce)setInterval(()=>{if(!hold&&!document.hidden)step(1)},3200);
 
 /* services */
 const S=[["Naming & identity","Names, logos, colour and type systems built for a sign, a box and a phone screen."],["Packaging","Bowls, boxes, bags and labels designed to be photographed and shared."],["Photography","Menu, product and lifestyle shoots, styled in house."],["Film & reels","Brand films, series and reels, scripted, shot and edited by SPOT Production."],["Websites & stores","UX/UI, Shopify and e-commerce with copy written to sell."],["Launches & content","Openings, campaigns and monthly content, including market entry into Saudi Arabia."]];
-$('svcs').innerHTML=S.map(s=>`<div class="svc fade"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+const SI=["<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M9 15c1.2 1.2 5 1.2 6-1s-2-3-3-3-3.6-.8-2.6-3 4.6-1.2 5.4 0\"/>", "<path d=\"M4 8l8-4 8 4v9l-8 4-8-4z\"/><path d=\"M4 8l8 4 8-4M12 12v9\"/>", "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.6\"/><path d=\"M8.5 7l1.5-3h4l1.5 3\"/>", "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><path d=\"M11 9.5l4 2.5-4 2.5z\"/>", "<rect x=\"3\" y=\"5\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M9 21h6M12 17v4M3 9h18\"/>", "<path d=\"M4 15V9l13-5v16L4 15z\"/><path d=\"M7 15.5l1.5 5h3l-1-4\"/><path d=\"M20 10v4\"/>"];$('svcs').innerHTML=S.map((s,i)=>`<div class="svc fade"><h3><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SI[i]}</svg>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
 document.querySelectorAll('#svcs .fade').forEach((el,i)=>{el.style.transitionDelay=(i*.08)+'s';io.observe(el)});
 
 
@@ -462,7 +489,7 @@ const openLb=()=>{try{lb.showModal()}catch(_){lb.setAttribute('open','')}lb.scro
 const closeLb=()=>{lb.close?lb.close():lb.removeAttribute('open')};
 $('lbx').onclick=closeLb;
 const showFrame=i=>{fi=(i+F.length)%F.length;const [k,n]=F[fi];lbb.innerHTML=`<div class="lbi"><figure><img src="${im(k)}" alt="${esc(n)}"><div class="row2"><button type="button" data-d="-1" aria-label="Previous">←</button><span class="cap">${esc(n)} · ${pad(fi+1)} / ${pad(F.length)}</span><button type="button" data-d="1" aria-label="Next">→</button></div></figure></div>`};
-track.addEventListener('click',e=>{const f=e.target.closest('.fr');if(!f)return;showFrame([...track.children].indexOf(f));openLb()});
+track.addEventListener('click',e=>{const f=e.target.closest('.fr');if(!f)return;const i=[...track.children].indexOf(f);const nm=F[i][1].replace(/ menu$/,'').replace('revdo.store','REVDO').replace('beyout.online','Beyout');const ci2=C.findIndex(c=>c.n===nm);if(ci2>=0){showCase(ci2);openLb()}else{showFrame(i);openLb()}});
 const C=window.CASES||[];
 const cidx=n=>Math.max(0,C.findIndex(c=>c.n===n||(n==="Kebap Pasha"&&c.n==="Kebap Pasha")));
 let ci=0;
@@ -470,9 +497,9 @@ const showCase=i=>{ci=(i+C.length)%C.length;const c=C[ci],nx=C[(ci+1)%C.length];
  lbb.innerHTML=`<article class="case"><div class="cbar"><button type="button" data-all>← All case studies</button><span class="cap">${pad(ci+1)} / ${pad(C.length)}</span></div>
  <p class="k">${esc(c.sector)} · ${esc(c.loc)}</p><h3>${esc(c.n)}</h3>
  <div class="chead"><p class="lead">${esc(c.lead)}</p><dl class="meta"><dt>Client</dt><dd>${esc(c.n)}</dd><dt>Sector</dt><dd>${esc(c.sector)}</dd><dt>Location</dt><dd>${esc(c.loc)}</dd><dt>Services</dt><dd>${c.svc.map(esc).join(', ')}</dd></dl></div>
- ${h?`<figure class="chero cv" style="margin-inline:0"><img src="${im(h[0])}" alt="${esc(c.n+' — '+h[1])}"></figure><p class="cap">${esc(h[1])}</p>`:''}
+ ${h?`<figure class="chero cv" style="margin-inline:0;--bg:url(${im(h[0])})" data-z="0"><img src="${im(h[0])}" alt="${esc(c.n+' — '+h[1])}"></figure><p class="cap">${esc(h[1])}</p>`:''}
  <div class="chead cv" style="margin-top:clamp(36px,5vw,64px)"><div><p class="cap" style="margin:0 0 10px">The brief</p><p class="lead" style="font-size:clamp(20px,1.8vw,26px)">${esc(c.brief)}</p>${c.idea?`<p class="cap" style="margin:32px 0 10px">The idea</p><p style="font-size:17px;color:#cfcfcf;margin:0;max-width:46ch">${esc(c.idea)}</p>`:''}</div><div><p class="cap" style="margin:0 0 10px">What we did</p><dl class="meta">${c.did.map((d,j)=>`<dt>${pad(j+1)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></div></div>
- ${rest.length?`<div class="cgal">${rest.map(([k,t])=>`<figure class="cv"><img src="${im(k)}" alt="${esc(c.n+' — '+t)}"><figcaption class="cap" style="padding:8px 0 0;background:#000">${esc(t)}</figcaption></figure>`).join('')}</div>`:''}
+ ${rest.length?`<div class="cgal">${rest.map(([k,t],j)=>`<figure class="cv" data-z="${j+1}"><img src="${im(k)}" alt="${esc(c.n+' — '+t)}"><figcaption class="cap" style="padding:8px 0 0;background:#000">${esc(t)}</figcaption></figure>`).join('')}</div>`:''}
  ${c.hl.length?`<p class="cv" style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(30px,4vw,60px);line-height:1.05;margin:clamp(40px,6vw,90px) 0 0;color:#fff">“${esc(c.hl[0])}”</p>`:''}
  <a class="cta" href="https://wa.me/201032481975">Start a project like this</a>
  <button type="button" class="cnext" data-next><span><span class="cap">Next project</span><b>${esc(nx.n)}</b></span>${nx.imgs.length?`<img src="${im(nx.imgs[0][0])}" alt="">`:''}</button></article>`;
@@ -492,6 +519,14 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('l
 /* in-page links */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=id?document.getElementById(id):null;e.preventDefault();(t||document.body).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
 $('hnow')&&0;
+
+/* zoom inside case page */
+const zoom=$('zoom');let zi=0;
+const zset=i=>{const c=C[ci];zi=(i+c.imgs.length)%c.imgs.length;zoom.querySelector('img').src=im(c.imgs[zi][0]);$('zcap').textContent=`${c.imgs[zi][1]} · ${pad(zi+1)} / ${pad(c.imgs.length)}`};
+lbb.addEventListener('click',e=>{const f=e.target.closest('[data-z]');if(!f||!lbb.querySelector('.case'))return;zset(+f.dataset.z);zoom.classList.add('on')});
+zoom.addEventListener('click',e=>{if(e.target.closest('[data-zc]')||e.target===zoom)zoom.classList.remove('on');const d=e.target.closest('[data-zd]');if(d)zset(zi+ +d.dataset.zd)});
+lb.addEventListener('keydown',e=>{if(!zoom.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();zoom.classList.remove('on')}if(e.key==='ArrowRight')zset(zi+1);if(e.key==='ArrowLeft')zset(zi-1)});
+const CL=["REVDO", "Nash", "Kebap Pasha", "Ads", "Kababji du Caire", "Beyout", "El Sheikh Gamal", "Asmak El Morshedy", "Truelase Clinics", "Gannet El Fawakeh", "Bank of Alexandria", "Menem", "Spicy Chicken", "Sahar El Layali", "Abnaa Nour El Din", "PRIME Gym", "Profit Fitness", "Barquqa", "Castania", "Awlad Metwally", "Golden Bull", "Slash", "Joe's", "Juicy Smash", "Zebda", "Fovero", "Kanafway", "Narino's", "Schnitzely", "Turky Modakhan", "Wahd Burger", "Rock 'n' Roll", "Cascade Café", "Black Horse", "Divario", "Vida", "SALON 101", "Cup Corner", "Play Pause", "REZZ"];const half=Math.ceil(CL.length/2);const mk=a=>[...a,...a].map(n=>`<span>${esc(n)}</span>`).join('');$('cm1').innerHTML=mk(CL.slice(0,half));$('cm2').innerHTML=mk(CL.slice(half));
 /* cursor */
 const cur=$('cur');let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
 addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.toggle('big',!!e.target.closest('[data-cursor]'))},{passive:true});

@@ -17,7 +17,7 @@ window.CASES=[
   lead:"Four years of a burger brand told through campaigns, reels and an animated origin story.",
   brief:"Keep a growing smash burger chain famous across three cities, from a caravan to three branches.",
   did:["\"Pasha by name\" five-reel video campaign","World Cup delivery campaign","4th-anniversary campaign: four branch stories, one master reel","\"The Pasha origin story\", an illustrated four-episode animated series","Menu motion graphics and menu photography","Franchise and company profile deck"],
-  hl:["Smashed. Stacked. Shot by SPOT.","Rehab delivery launch package"],imgs:[[11,"Menu photography"],[10,"Case study cover"]]},
+  hl:["Smashed. Stacked. Shot by SPOT.","Rehab delivery launch package"],imgs:[[9,"Lifestyle shoot with talent"],[10,"Case study cover"],[11,"Menu photography"]]},
  {n:"Kababji du Caire",sector:"Egyptian grills",loc:"Saudi Arabia",svc:["Identity","Packaging","Campaign"],
   idea:"Carry Cairo with you: the city's landmarks drawn into the packaging, so every delivery box tells Saudi customers where the taste comes from.",
   lead:"Egyptian grills, branded for Saudi tables.",
