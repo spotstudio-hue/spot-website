@@ -179,8 +179,8 @@ html{scroll-padding-top:70px}
 .story{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);align-items:end;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
 .story.on{opacity:1;visibility:visible;transition:opacity .8s ease}
 .story .im{position:relative;overflow:hidden;aspect-ratio:16/10;max-height:72vh;clip-path:inset(0 100% 0 0);transition:clip-path 1.2s var(--ease);background:#0e0e0e}
-.story .im::before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(36px) brightness(.45);transform:scale(1.1)}
-.story .im img{position:relative;object-fit:contain!important}
+.story .im.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:transparent}
+.story .im.duo img{width:100%;height:100%;object-fit:cover}
 .story.on .im{clip-path:inset(0 0 0 0)}
 .story .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 2.2s var(--ease)}
 .story.on .im img{transform:scale(1)}
@@ -330,15 +330,17 @@ html{scroll-padding-top:70px}
 .wa:hover{background:var(--accent);color:#fff;transform:translateY(-3px)}
 </style>
 <style>
-.cmq{border-block:1px solid var(--rule);overflow:hidden;padding:22px 0;display:grid;gap:14px}
-.cmq .t{display:flex;gap:44px;width:max-content;animation:mq 60s linear infinite}
-.cmq .t.r{animation-direction:reverse;animation-duration:70s}
-.cmq span{font-family:"Inter Tight";font-weight:600;font-size:clamp(18px,2vw,26px);white-space:nowrap;display:flex;align-items:center;gap:44px;color:#d9d9d9}
-.cmq .t.r span{font-family:"Bodoni Moda",serif;font-weight:400;font-style:italic;color:var(--grey)}
-.cmq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.cmq{border-block:1px solid var(--rule);overflow:hidden;padding:30px 0;display:grid;gap:16px}
+.cmq .t{display:flex;gap:16px;width:max-content;animation:mq 50s linear infinite}
+.cmq .t.r{animation-direction:reverse;animation-duration:58s}
+.cmq .lg{flex:none;width:clamp(84px,8vw,120px);aspect-ratio:1;border-radius:22px;overflow:hidden;background:#111;border:1px solid var(--rule);transition:transform .4s var(--ease)}
+.cmq .lg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);opacity:.8;transition:filter .4s,opacity .4s}
+.cmq .lg:hover{transform:translateY(-4px)}
+.cmq .lg:hover img{filter:none;opacity:1}
 .cmq:hover .t{animation-play-state:paused}
+.cmqh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;max-width:1360px;margin:0 auto 6px;padding:0 max(4vw,16px)}
 </style>
-<div class="cmq" aria-label="Clients"><div class="t" id="cm1"></div><div class="t r" id="cm2"></div></div>
+<div class="cmq" aria-label="Clients"><div class="cmqh"><span class="cap">Some of the 100+ brands we work with</span><span class="cap">Hover to see in colour</span></div><div class="t" id="cm1"></div><div class="t r" id="cm2"></div></div>
 <section id="contact"><div class="wrap">
   <p class="cap" style="margin:0 0 14px">Contact</p>
   <h2 class="big split">Your brand <i>next?</i></h2>
@@ -374,6 +376,11 @@ dialog.lb[open]{animation:lbin .5s var(--ease)}
 .meta{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0;border-top:1px solid var(--rule)}
 .meta dt,.meta dd{margin:0;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .meta dt{color:var(--grey);padding-right:24px}
+.chero3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.chero3 figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:#0e0e0e;cursor:zoom-in}
+.chero3 img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.chero3 figure:hover img{transform:scale(1.04)}
+@media(max-width:700px){.chero3{grid-template-columns:repeat(2,minmax(0,1fr))}.chero3 figure:nth-child(3){display:none}}
 .chero{position:relative;background:#0e0e0e;display:grid;place-items:center;margin-bottom:14px;overflow:hidden;aspect-ratio:21/9;cursor:zoom-in}
 .chero::before{content:"";position:absolute;inset:-60px;background:var(--bg) center/cover;filter:blur(40px) brightness(.45)}
 .chero img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain}
@@ -466,7 +473,7 @@ $('mq').innerHTML=[...MQ,...MQ].map(w=>`<span>${w}</span>`).join('');
 /* stories: pinned horizontal scroll */
 const ST=(window.CASES||[]).map(c=>({n:c.n,k:c.sector+' · '+c.loc,d:c.lead,t:c.svc,a:c.imgs[0]?c.imgs[0][0]:null,b:c.imgs[1]?c.imgs[1][0]:(c.imgs[0]?c.imgs[0][0]:null),hl:c.hl[0]||''}));
 const show=$('show');
-show.innerHTML=ST.map((s,i)=>`<article class="story" data-cursor aria-roledescription="slide" aria-label="${i+1} of ${ST.length}">${s.a!==null?`<div class="im" style="--bg:url(${im(s.a)})"><img src="${im(s.a)}" alt="${esc(s.n)}" loading="lazy"></div>`:`<div class="im ty"><span class="tyn">${pad(i+1)}</span><b>${esc(s.n)}</b><em>“${esc(s.hl)}”</em></div>`}<div class="side">${s.b!==null?`<div class="im2"><img src="${im(s.b)}" alt="" loading="lazy"></div>`:''}<div class="tx"><p class="k">${esc(s.k)}</p><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><ul>${s.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></article>`).join('');
+show.innerHTML=ST.map((s,i)=>`<article class="story" data-cursor aria-roledescription="slide" aria-label="${i+1} of ${ST.length}">${s.a!==null?`<div class="im duo"><img src="${im(s.a)}" alt="${esc(s.n)}" loading="lazy"><img src="${im(s.b)}" alt="" loading="lazy"></div>`:`<div class="im ty"><span class="tyn">${pad(i+1)}</span><b>${esc(s.n)}</b><em>“${esc(s.hl)}”</em></div>`}<div class="side">${s.b!==null?`<div class="im2"><img src="${im(s.b)}" alt="" loading="lazy"></div>`:''}<div class="tx"><p class="k">${esc(s.k)}</p><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><ul>${s.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></article>`).join('');
 $('dots').innerHTML=ST.map((s,i)=>`<button type="button" aria-label="Show ${esc(s.n)}"><i></i></button>`).join('');
 const stories=[...show.children],dots=[...$('dots').children];let si=-1,stT,sHold=false,sSeen=false;
 const sgo=i=>{si=(i+stories.length)%stories.length;stories.forEach((el,j)=>el.classList.toggle('on',j===si));
@@ -507,13 +514,13 @@ track.addEventListener('click',e=>{const f=e.target.closest('.fr');if(!f)return;
 const C=window.CASES||[];
 const cidx=n=>Math.max(0,C.findIndex(c=>c.n===n||(n==="Kebap Pasha"&&c.n==="Kebap Pasha")));
 let ci=0;
-const showCase=i=>{ci=(i+C.length)%C.length;const c=C[ci],nx=C[(ci+1)%C.length];const [h,...rest]=c.imgs.length?c.imgs:[null];
+const showCase=i=>{ci=(i+C.length)%C.length;const c=C[ci],nx=C[(ci+1)%C.length];const h=c.imgs[0]||null;const rest=c.imgs.slice(3);
  lbb.innerHTML=`<article class="case"><div class="cbar"><button type="button" data-all>← All case studies</button><span class="cap">${pad(ci+1)} / ${pad(C.length)}</span></div>
  <p class="k">${esc(c.sector)} · ${esc(c.loc)}</p><h3>${esc(c.n)}</h3>
  <div class="chead"><p class="lead">${esc(c.lead)}</p><dl class="meta"><dt>Client</dt><dd>${esc(c.n)}</dd><dt>Sector</dt><dd>${esc(c.sector)}</dd><dt>Location</dt><dd>${esc(c.loc)}</dd><dt>Services</dt><dd>${c.svc.map(esc).join(', ')}</dd></dl></div>
- ${h?`<figure class="chero cv" style="margin-inline:0;--bg:url(${im(h[0])})" data-z="0"><img src="${im(h[0])}" alt="${esc(c.n+' — '+h[1])}"></figure><p class="cap">${esc(h[1])}</p>`:''}
+ ${h?`<div class="chero3 cv">${c.imgs.slice(0,3).map(([k,t],j)=>`<figure data-z="${j}"><img src="${im(k)}" alt="${esc(c.n+' — '+t)}"></figure>`).join('')}</div>`:''}
  <div class="chead cv" style="margin-top:clamp(36px,5vw,64px)"><div><p class="cap" style="margin:0 0 10px">The brief</p><p class="lead" style="font-size:clamp(20px,1.8vw,26px)">${esc(c.brief)}</p>${c.idea?`<p class="cap" style="margin:32px 0 10px">The idea</p><p style="font-size:17px;color:#cfcfcf;margin:0;max-width:46ch">${esc(c.idea)}</p>`:''}</div><div><p class="cap" style="margin:0 0 10px">What we did</p><dl class="meta">${c.did.map((d,j)=>`<dt>${pad(j+1)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></div></div>
- ${c.reel?`<section class="creel cv"><a class="rv" href="https://www.instagram.com/reel/${esc(c.reel.code)}/" target="_blank" rel="noopener" aria-label="Watch the ${esc(c.n)} reel on Instagram"><img src="${im(c.reel.cover)}" alt=""><span class="pl"><span><svg viewBox="0 0 24 24" fill="#000" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></span></a><div><p class="cap" style="margin:0 0 10px">The reel</p><h4>Watch the ${esc(c.n)} film</h4><p>Shot and edited by SPOT Production. Opens on Instagram.</p><a class="ig" href="https://www.instagram.com/reel/${esc(c.reel.code)}/" target="_blank" rel="noopener">Play on Instagram ↗</a></div></section>`:''}${rest.length?`<div class="gh"><b>The work</b><span class="cap">${rest.length+1} images · tap to enlarge</span></div><div class="cgal">${rest.map(([k,t],j)=>`<figure class="cv" data-z="${j+1}"><img src="${im(k)}" alt="${esc(c.n+' — '+t)}" loading="lazy"><figcaption class="cap" style="padding:8px 0 4px;background:#000">${esc(t)}</figcaption></figure>`).join('')}</div>`:''}${c.post?`<p style="margin-top:18px"><a class="cap" style="color:#fff" href="https://www.instagram.com/p/${esc(c.post)}/" target="_blank" rel="noopener">See the full post on Instagram ↗</a></p>`:''}
+ ${c.reel?`<section class="creel cv"><a class="rv" href="https://www.instagram.com/reel/${esc(c.reel.code)}/" target="_blank" rel="noopener" aria-label="Watch the ${esc(c.n)} reel on Instagram"><img src="${im(c.reel.cover)}" alt=""><span class="pl"><span><svg viewBox="0 0 24 24" fill="#000" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></span></a><div><p class="cap" style="margin:0 0 10px">The reel</p><h4>Watch the ${esc(c.n)} film</h4><p>Shot and edited by SPOT Production. Opens on Instagram.</p><a class="ig" href="https://www.instagram.com/reel/${esc(c.reel.code)}/" target="_blank" rel="noopener">Play on Instagram ↗</a></div></section>`:''}${rest.length?`<div class="gh"><b>The work</b><span class="cap">${c.imgs.length} images · tap to enlarge</span></div><div class="cgal">${rest.map(([k,t],j)=>`<figure class="cv" data-z="${j+3}"><img src="${im(k)}" alt="${esc(c.n+' — '+t)}" loading="lazy"><figcaption class="cap" style="padding:8px 0 4px;background:#000">${esc(t)}</figcaption></figure>`).join('')}</div>`:''}${c.post?`<p style="margin-top:18px"><a class="cap" style="color:#fff" href="https://www.instagram.com/p/${esc(c.post)}/" target="_blank" rel="noopener">See the full post on Instagram ↗</a></p>`:''}
  ${c.hl.length?`<p class="cv" style="font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(30px,4vw,60px);line-height:1.05;margin:clamp(40px,6vw,90px) 0 0;color:#fff">“${esc(c.hl[0])}”</p>`:''}
  <a class="cta" href="https://wa.me/201032481975">Start a project like this</a>
  <button type="button" class="cnext" data-next><span><span class="cap">Next project</span><b>${esc(nx.n)}</b></span>${nx.imgs.length?`<img src="${im(nx.imgs[0][0])}" alt="">`:''}</button></article>`;
@@ -540,7 +547,7 @@ const zset=i=>{const c=C[ci];zi=(i+c.imgs.length)%c.imgs.length;zoom.querySelect
 lbb.addEventListener('click',e=>{const f=e.target.closest('[data-z]');if(!f||!lbb.querySelector('.case'))return;zset(+f.dataset.z);zoom.classList.add('on')});
 zoom.addEventListener('click',e=>{if(e.target.closest('[data-zc]')||e.target===zoom)zoom.classList.remove('on');const d=e.target.closest('[data-zd]');if(d)zset(zi+ +d.dataset.zd)});
 lb.addEventListener('keydown',e=>{if(!zoom.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();zoom.classList.remove('on')}if(e.key==='ArrowRight')zset(zi+1);if(e.key==='ArrowLeft')zset(zi-1)});
-const CL=["REVDO", "Nash", "Kebap Pasha", "Ads", "Kababji du Caire", "Beyout", "El Sheikh Gamal", "Asmak El Morshedy", "Truelase Clinics", "Gannet El Fawakeh", "Bank of Alexandria", "Menem", "Spicy Chicken", "Sahar El Layali", "Abnaa Nour El Din", "PRIME Gym", "Profit Fitness", "Barquqa", "Castania", "Awlad Metwally", "Golden Bull", "Slash", "Joe's", "Juicy Smash", "Zebda", "Fovero", "Kanafway", "Narino's", "Schnitzely", "Turky Modakhan", "Wahd Burger", "Rock 'n' Roll", "Cascade Café", "Black Horse", "Divario", "Vida", "SALON 101", "Cup Corner", "Play Pause", "REZZ"];const half=Math.ceil(CL.length/2);const mk=a=>[...a,...a].map(n=>`<span>${esc(n)}</span>`).join('');$('cm1').innerHTML=mk(CL.slice(0,half));$('cm2').innerHTML=mk(CL.slice(half));
+const CL=[["gannet", "Gannet El Fawakeh"], ["sheikhgamal", "El Sheikh Gamal"], ["kebappasha", "Kebap Pasha"], ["spicy", "Spicy Chicken"], ["profit", "Profit Fitness"], ["barquqa", "Barquqa"], ["sahar", "Sahar El Layali"], ["noureldin", "Abnaa Nour El Din"], ["turky", "Turky Modakhan"], ["serag", "Serag"], ["metwally", "Awlad Metwally Hyper"]];const mk=a=>[...a,...a,...a].map(([f,n])=>`<span class="lg"><img src="logos/${f}.webp" alt="${esc(n)}" loading="lazy" width="240" height="240"></span>`).join('');$('cm1').innerHTML=mk(CL);$('cm2').innerHTML=mk([...CL.slice(5),...CL.slice(0,5)]);
 /* cursor */
 const cur=$('cur');let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
 addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.toggle('big',!!e.target.closest('[data-cursor]'))},{passive:true});
